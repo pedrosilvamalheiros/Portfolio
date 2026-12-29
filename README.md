@@ -12,6 +12,7 @@ HTML, CSS e JavaScript puros, com apoio do Claude (IA). Não há bibliotecas nem
 index.html    conteúdo
 style.css     aparência
 script.js     interação da rede e controle das animações
+terminal.js   terminal simulado da seção de cibersegurança
 assets/       fonte, ícone e imagem de compartilhamento
 ```
 
@@ -32,7 +33,8 @@ Quem pede menos movimento no sistema vê tudo parado. A cena da abertura tem bot
 ## Cuidados de segurança
 
 - A política de segurança (CSP) no `index.html` só aceita arquivos do próprio site. Por isso, não use `style="..."`, `onclick="..."` nem scripts de outros endereços.
-- O site não usa cookies, formulários ou rastreadores.
+- O terminal é uma simulação: não faz scan nem acessa a rede, e tudo o que é digitado aparece como texto puro.
+- O site não usa cookies nem rastreadores.
 - A rede da abertura é ilustrativa. Não publique endereços, nomes de equipamentos ou regras reais do trabalho.
 - Antes de publicar, revise as mudanças e confira se não há senha, chave ou dado de terceiros.
 

@@ -19,6 +19,7 @@
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
+<script src="terminal.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -91,7 +92,7 @@
         <div class="panels" aria-live="polite">
           <article id="p-firewall">
             <h2>Firewall</h2>
-            <p>Configuro firewalls OPNsense e roteadores MikroTik, com as regras do que pode entrar e sair da rede.</p>
+            <p>Configuro firewalls OPNsense e roteadores MikroTik, com as regras do que pode entrar e sair da rede. Na cena, os pontos vermelhos são acessos bloqueados.</p>
           </article>
           <article id="p-internet">
             <h2>Internet</h2>
@@ -120,7 +121,7 @@
         </div>
         <pre class="source" tabindex="0" aria-label="Código HTML do item escolhido" hidden><code></code></pre>
         <button type="button" class="toggle" hidden>Ver o código deste item</button>
-        <p class="note">Rede ilustrativa, não é a da prefeitura. Os pontos vermelhos são acessos que o firewall bloqueia.</p>
+        <p class="note">Rede ilustrativa.</p>
       </div>
     </div>
   </section>
@@ -179,33 +180,33 @@
   <section id="ciberseguranca">
     <div class="wrap">
       <div class="cyber">
+        <svg class="shield" viewBox="0 0 200 230" aria-hidden="true">
+          <path class="plate" d="M100 10 185 42V112C185 165 150 202 100 220 50 202 15 165 15 112V42Z"/>
+          <path class="edge" pathLength="1" d="M100 10 185 42V112C185 165 150 202 100 220 50 202 15 165 15 112V42Z"/>
+          <path class="shackle" d="M74 108V84a26 26 0 0 1 52 0v24"/>
+          <rect class="body" x="58" y="106" width="84" height="62" rx="9"/>
+          <path class="key" d="M100 128v18"/>
+        </svg>
         <div>
-          <svg class="shield" viewBox="0 0 200 230" aria-hidden="true">
-            <path class="plate" d="M100 10 185 42V112C185 165 150 202 100 220 50 202 15 165 15 112V42Z"/>
-            <path class="edge" pathLength="1" d="M100 10 185 42V112C185 165 150 202 100 220 50 202 15 165 15 112V42Z"/>
-            <path class="shackle" d="M74 108V84a26 26 0 0 1 52 0v24"/>
-            <rect class="body" x="58" y="106" width="84" height="62" rx="9"/>
-            <path class="key" d="M100 128v18"/>
-          </svg>
           <h2>Cibersegurança</h2>
-          <p class="open">É a área em que quero trabalhar. Encontrar o que foge do normal é parte do trabalho. Tente você.</p>
-        </div>
-        <div class="case">
-          <h3>Qual destes registros é suspeito?</h3>
-          <ol class="log">
-            <li><button type="button"><time>08:01</time> Login aceito para ana, de 192.0.2.10</button></li>
-            <li><button type="button"><time>08:03</time> Atualização do sistema instalada</button></li>
-            <li><button type="button" data-threat><time>08:04</time> 214 logins recusados em 1 minuto para admin, de 203.0.113.50</button></li>
-            <li><button type="button"><time>08:06</time> Login aceito para bruno, de 192.0.2.14</button></li>
-            <li><button type="button"><time>08:09</time> Cópia de segurança concluída</button></li>
-          </ol>
-          <div class="verdict" aria-live="polite">
-            <p class="miss">Esse registro é comum no dia a dia. Procure um volume que uma pessoa não faria.</p>
-            <p class="hit-text"><strong>O das 08:04.</strong> Tantas tentativas em um minuto indicam um programa testando senhas, a chamada força bruta. O próximo passo é bloquear o endereço e conferir se algum login deu certo.</p>
-          </div>
-          <p class="note">Registros fictícios, criados para este site.</p>
+          <p class="open">É a área em que quero trabalhar. Digite um comando no terminal ou escolha um dos exemplos.</p>
         </div>
       </div>
+      <div class="term">
+        <p class="term-bar">pedro@kali: ~</p>
+        <div class="screen" role="group" aria-label="Terminal simulado" tabindex="0">
+          <div class="out" role="log"><span class="ps1"><span class="frame">┌──(</span><b>pedro㉿kali</b><span class="frame">)-[</span><strong>~</strong><span class="frame">]</span>&#10;<span class="frame">└─</span><b>$</b> <span class="typed">nmap -sV alvo.lab</span></span><div>Nmap scan report for alvo.lab (192.0.2.10)</div><div>Not shown: 996 closed tcp ports (conn-refused)</div><div>PORT     STATE SERVICE  VERSION</div><div>22/tcp   open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13 (Ubuntu Linux; protocol 2.0)</div><div>80/tcp   open  http     nginx 1.24.0 (Ubuntu)</div><div>443/tcp  open  ssl/http nginx 1.24.0 (Ubuntu)</div><div>3306/tcp open  mysql    MySQL 8.0.36</div></div>
+          <form class="prompt" hidden><span class="ps1"><span class="frame">┌──(</span><b>pedro㉿kali</b><span class="frame">)-[</span><strong>~</strong><span class="frame">]</span>&#10;<span class="frame">└─</span><b>$</b> </span><input type="text" aria-label="Comando" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></form>
+        </div>
+      </div>
+      <div class="examples" role="group" aria-label="Exemplos de comandos" hidden>
+        <button type="button">nmap alvo.lab</button>
+        <button type="button">nmap -A alvo.lab</button>
+        <button type="button">nmap -sn 192.0.2.0/24</button>
+        <button type="button">nmap firewall.lab</button>
+        <button type="button">help</button>
+      </div>
+      <p class="sim">Simulação: nada sai do seu navegador e os alvos são fictícios. Na vida real, só faça scan em redes suas ou com autorização.</p>
       <div class="pillars">
         <div><h3>Defender</h3><p>Configuro firewalls OPNsense, roteadores MikroTik e VPN no estágio.</p></div>
         <div><h3>Investigar</h3><p>Já analisei logs no Wazuh. Concluí o Blue Team Fundamentals e o Google Cybersecurity.</p></div>

@@ -44,17 +44,6 @@ controls.addEventListener("click", ({ target: button }) => {
   for (const b of button.parentNode.children) b.setAttribute("aria-pressed", b === button);
 });
 
-// Cibersegurança: o visitante procura o registro suspeito.
-const cyber = document.querySelector(".cyber");
-const verdict = document.querySelector(".verdict");
-document.querySelectorAll(".log button").forEach((button) => button.addEventListener("click", () => {
-  const found = "threat" in button.dataset;
-  button.classList.add(found ? "threat" : "ok");
-  if (cyber.classList.contains("solved")) return;
-  cyber.classList.toggle("solved", found);
-  verdict.className = found ? "verdict yes" : "verdict no";
-}));
-
 // Animações. Quem pediu menos movimento no sistema vê tudo parado e completo.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const map = document.querySelector(".map");
