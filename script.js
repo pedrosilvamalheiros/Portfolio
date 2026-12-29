@@ -31,6 +31,30 @@ document.documentElement.classList.add("js");
 toggle.hidden = false;
 select("p-firewall");
 
+// Desenvolvimento: os botões mudam a página de exemplo e o código ao lado.
+const studio = document.querySelector(".studio");
+const controls = document.querySelector(".controls");
+controls.hidden = false;
+controls.addEventListener("click", ({ target: button }) => {
+  const { color, size } = button.dataset;
+  if (color) studio.style.setProperty("--page", color);
+  if (size) studio.style.setProperty("--size", size);
+  if (!color && !size) return;
+  studio.querySelector(color ? ".color" : ".size").textContent = color || size;
+  for (const b of button.parentNode.children) b.setAttribute("aria-pressed", b === button);
+});
+
+// Cibersegurança: o visitante procura o registro suspeito.
+const cyber = document.querySelector(".cyber");
+const verdict = document.querySelector(".verdict");
+document.querySelectorAll(".log button").forEach((button) => button.addEventListener("click", () => {
+  const found = "threat" in button.dataset;
+  button.classList.add(found ? "threat" : "ok");
+  if (cyber.classList.contains("solved")) return;
+  cyber.classList.toggle("solved", found);
+  verdict.className = found ? "verdict yes" : "verdict no";
+}));
+
 // Animações. Quem pediu menos movimento no sistema vê tudo parado e completo.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const map = document.querySelector(".map");
@@ -57,7 +81,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     e.target.classList.replace("wait", "play");
     once.unobserve(e.target);
   }), { threshold: 0.35 });
-  document.querySelectorAll(".studio, .rack").forEach((el) => {
+  document.querySelectorAll(".studio, .shield, .rack").forEach((el) => {
     el.classList.add("wait");
     once.observe(el);
   });

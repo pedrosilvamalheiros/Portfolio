@@ -1,6 +1,6 @@
 # Portfólio de Pedro Silva Malheiros
 
-Site pessoal sobre meu trabalho com redes e suporte, meus estudos em cibersegurança e meus projetos de desenvolvimento.
+Site pessoal sobre meus projetos de desenvolvimento, meus estudos em cibersegurança e meu trabalho com redes e suporte.
 
 **Site:** https://pedrosilvamalheiros.github.io/Portfolio/
 
