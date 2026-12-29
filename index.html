@@ -2,1742 +2,197 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#080B14">
-<title>Pedro Silva Malheiros</title>
-<meta name="description" content="Portfólio profissional de Pedro Silva Malheiros, estudante de Engenharia de Software e estagiário de TI, com interesse em Cibersegurança.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pedro Silva Malheiros: redes, segurança e desenvolvimento</title>
+<meta name="description" content="Estagiário de TI na Prefeitura de Paraíba do Sul e estudante de Engenharia de Software. Redes, firewalls, suporte e desenvolvimento web.">
+<meta name="theme-color" content="#e4ebf2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pedro Silva Malheiros: Estudante & TI">
-<meta property="og:description" content="Estudante de Engenharia de Software e estagiário de TI na Prefeitura de Paraíba do Sul, com interesse em Cibersegurança e Pentest.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Pedro Silva Malheiros: Estudante & TI">
-<meta name="twitter:description" content="Estudante de Engenharia de Software e estagiário de TI, com interesse em Cibersegurança e Pentest.">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@700;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg:    #080B14;
-  --bg2:   #101827;
-  --card:  #141F31;
-  --card2: #17233A;
-  --line:  #293A54;
-  --acc:   #3B82F6;
-  --acc2:  #60A5FA;
-  --gray:  #C3D0E0;
-  --dim:   #9AAAC0;
-  --white: #EEF4FF;
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;color-scheme:dark;background:#080B14;}
-body{
-  background:linear-gradient(160deg,#0A1220 0%,#080B14 40%,#0D1728 70%,#101827 100%) !important;
-  background-attachment:fixed !important;
-  color:var(--white) !important;
-  font-family:'Barlow',sans-serif;overflow-x:hidden;cursor:none;
-}
-@media(prefers-color-scheme:light){
-  html{background:#080B14 !important;}
-  body{background:#080B14 !important;color:#EEF4FF !important;}
-}
-
-/* MATRIX RAIN BACKGROUND */
-#matrix-bg{
-  position:fixed;inset:0;width:100%;height:100%;
-  z-index:0;pointer-events:none;opacity:.16;
-}
-
-/* CURSOR - AWP scope crosshair */
-.crosshair{
-  width:44px;height:44px;position:fixed;top:0;left:0;
-  pointer-events:none;z-index:9999;
-  transform:translate(-50%,-50%);
-  transition:transform .12s ease;
-}
-.crosshair.fire .ch-circle{box-shadow:0 0 22px 6px rgba(59,130,246,.55) inset;border-color:#fff;}
-.crosshair.fire .ch-line{background:#fff;box-shadow:0 0 14px #fff;}
-
-/* RED TEAM / BLUE TEAM LIVE PANELS */
-.rt-panels{
-  display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0 0;z-index:3;
-}
-@media(min-width:1400px){
-  .rt-panels{position:absolute;top:0;right:0;margin:0;flex-direction:row;}
-}
-.rt-panel{
-  width:100%;
-  background:rgba(9,10,9,.88);backdrop-filter:blur(10px);
-  border:1px solid rgba(59,130,246,.28);border-radius:6px;
-  box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 22px rgba(59,130,246,.08);
-  font-family:'JetBrains Mono',monospace;
-  overflow:hidden;
-}
-@media(min-width:1400px){
-  .rt-panel{width:320px;}
-}
-.bt-badge{color:#60A5FA;border-color:rgba(56,189,248,.4);}
-.bt-badge.warn{color:#fbbf24;border-color:rgba(251,191,36,.4);}
-.bt-badge.crit{color:#f472b6;border-color:rgba(244,114,182,.45);}
-.rt-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.6rem .85rem;border-bottom:1px solid rgba(59,130,246,.2);
-  background:linear-gradient(90deg,rgba(59,130,246,.06),transparent 60%);
-  cursor:default;
-}
-.rt-head-l{display:flex;align-items:center;gap:.55rem;}
-.rt-dot{width:7px;height:7px;border-radius:50%;background:#f472b6;box-shadow:0 0 6px #f472b6;animation:blink 1.8s infinite;}
-.bt-dot{background:#60A5FA;box-shadow:0 0 6px #60A5FA;}
-.rt-title{font-size:.68rem;color:var(--gray);letter-spacing:.03em;}
-.rt-head-r{display:flex;align-items:center;gap:.5rem;}
-.rt-badge{
-  font-size:.55rem;letter-spacing:.1em;color:var(--acc);
-  border:1px solid rgba(59,130,246,.35);border-radius:2px;padding:.2rem .5rem;
-  transition:color .3s,border-color .3s;white-space:nowrap;
-}
-.rt-badge.warn{color:#fbbf24;border-color:rgba(251,191,36,.4);}
-.rt-badge.crit{color:#f472b6;border-color:rgba(244,114,182,.45);}
-.rt-badge.win{color:#fff;border-color:#fff;background:rgba(59,130,246,.12);text-shadow:0 0 8px rgba(255,255,255,.6);}
-.rt-btn{
-  background:transparent;border:1px solid var(--line);color:var(--dim);
-  width:20px;height:20px;border-radius:2px;font-size:.65rem;line-height:1;
-  cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;
-}
-.rt-btn:hover{color:var(--acc);border-color:rgba(59,130,246,.4);}
-.rt-body{max-height:200px;transition:max-height .3s ease,opacity .3s ease;overflow:hidden;}
-.rt-panel.minimized .rt-body{max-height:0;opacity:0;}
-.rt-log{
-  height:200px;overflow-y:auto;padding:.7rem .8rem;
-  font-size:.62rem;line-height:1.6;
-}
-.rt-start-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center;padding:1rem;}
-.rt-start-btn{
-  font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.08em;
-  color:#080B14;background:var(--acc);border:none;border-radius:3px;
-  padding:.7rem 1.6rem;cursor:pointer;transition:all .2s;
-  box-shadow:0 0 0 rgba(59,130,246,0);
-}
-.rt-start-btn:hover{background:var(--acc2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,.3);}
-.rt-start-hint{font-size:.6rem;color:var(--dim);letter-spacing:.03em;max-width:220px;}
-.rt-log::-webkit-scrollbar{width:5px;}
-.rt-log::-webkit-scrollbar-thumb{background:rgba(59,130,246,.25);border-radius:3px;}
-.rt-line{white-space:pre-wrap;word-break:break-word;opacity:0;transform:translateY(4px);animation:rtIn .25s ease forwards;}
-.rt-line .rt-t{color:var(--dim);}
-.rt-line.info{color:#BFDBFE;}
-.rt-line.ok{color:var(--acc);}
-.rt-line.warn{color:#fbbf24;}
-.rt-line.crit{color:#f9a8d4;}
-.rt-line.muted{color:var(--dim);}
-.rt-line.det{color:#93C5FD;}
-.rt-line.win{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5);font-weight:600;}
-.rt-cursor{display:inline-block;width:6px;height:11px;background:var(--acc);margin-left:2px;vertical-align:-1px;animation:blink 1s steps(1) infinite;}
-@keyframes rtIn{to{opacity:1;transform:translateY(0);}}
-@media (prefers-reduced-motion: reduce){
-  .rt-line{animation:none;opacity:1;transform:none;}
-  .rt-dot,.rt-cursor{animation:none;}
-}
-.ch-circle{
-  position:absolute;top:2px;left:2px;width:40px;height:40px;
-  border:1px solid rgba(59,130,246,.4);border-radius:50%;
-  transition:all .18s ease;
-  box-shadow:0 0 8px rgba(59,130,246,.15) inset;
-}
-.ch-line{
-  position:absolute;background:var(--acc);
-  box-shadow:0 0 4px rgba(59,130,246,.7);
-  transition:background .18s ease,box-shadow .18s ease;
-}
-.ch-top,.ch-bottom{left:21px;width:2px;height:14px;}
-.ch-top{top:0;}
-.ch-bottom{bottom:0;}
-.ch-left,.ch-right{top:21px;height:2px;width:14px;}
-.ch-left{left:0;}
-.ch-right{right:0;}
-.ch-dot{
-  position:absolute;left:20px;top:20px;width:4px;height:4px;
-  background:var(--acc);border-radius:50%;
-  box-shadow:0 0 6px rgba(59,130,246,.8);
-  transition:background .18s ease,box-shadow .18s ease;
-}
-.ch-tick{position:absolute;background:rgba(59,130,246,.35);}
-.ch-tick.t1{left:21px;top:6px;width:1px;height:4px;}
-.ch-tick.t2{left:21px;bottom:6px;width:1px;height:4px;}
-.ch-tick.t3{top:21px;left:6px;height:1px;width:4px;}
-.ch-tick.t4{top:21px;right:6px;height:1px;width:4px;}
-.crosshair.locked{transform:translate(-50%,-50%) scale(1.15);}
-.crosshair.locked .ch-circle{border-color:rgba(255,255,255,.7);box-shadow:0 0 14px rgba(59,130,246,.35) inset;}
-.crosshair.locked .ch-line{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);}
-.crosshair.locked .ch-dot{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.9);}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:60;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:1.1rem 4rem;
-  border-bottom:1px solid var(--line);
-  background:linear-gradient(90deg,rgba(9,9,10,.95) 0%,rgba(14,18,15,.95) 100%);
-  backdrop-filter:blur(20px);
-}
-.nav-logo{position:relative;width:56px;height:56px;flex-shrink:0;}
-.ls-ring{
-  position:absolute;inset:0;border-radius:50%;
-  border:1.5px solid var(--acc);
-  background:radial-gradient(circle,rgba(0,0,0,.35) 0%,rgba(0,0,0,.7) 75%,#000 100%);
-  box-shadow:0 0 10px rgba(59,130,246,.3),inset 0 0 10px rgba(0,0,0,.7);
-}
-.ls-h{
-  position:absolute;top:50%;left:-6px;right:-6px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(59,130,246,.75) 22%,rgba(59,130,246,.75) 78%,transparent);
-  transform:translateY(-50%);
-}
-.ls-v{
-  position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;
-  background:linear-gradient(180deg,transparent,rgba(59,130,246,.75) 22%,rgba(59,130,246,.75) 78%,transparent);
-  transform:translateX(-50%);
-}
-.ls-text{
-  position:absolute;inset:0;z-index:2;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Orbitron',sans-serif;font-weight:900;font-size:.72rem;letter-spacing:.02em;
-  color:var(--acc);text-shadow:0 0 6px rgba(59,130,246,.65);
-}
-.nav-links{display:flex;gap:2.5rem;list-style:none;}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--dim);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;transition:color .25s;}
-.nav-links a:hover{color:var(--acc);}
-.nav-pill{
-  display:flex;align-items:center;gap:.45rem;
-  font-family:'JetBrains Mono',monospace;font-size:.6rem;
-  color:var(--acc);border:1px solid rgba(59,130,246,.3);
-  padding:.3rem .85rem;border-radius:2px;
-}
-.nav-pill::before{content:'';width:5px;height:5px;background:var(--acc);border-radius:50%;animation:blink 2s infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-
-.nav-right{display:flex;align-items:center;gap:.9rem;}
-.kali-tools{display:flex;align-items:center;gap:.45rem;}
-.kali-action{
-  display:inline-flex;align-items:center;gap:.38rem;height:30px;padding:0 .62rem;
-  border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--gray);
-  font-family:'JetBrains Mono',monospace;font-size:.59rem;letter-spacing:.03em;
-  text-decoration:none;cursor:pointer;transition:all .2s;white-space:nowrap;
-}
-.kali-action:hover,.kali-action:focus{color:var(--acc2);border-color:var(--acc2);box-shadow:0 0 12px rgba(96,165,250,.18);outline:none;}
-.kali-action.active{color:var(--acc);border-color:var(--acc);background:rgba(59,130,246,.12);}
-.kali-icon{font-size:.8rem;line-height:1;}
-body.focus-mode #matrix-bg,body.focus-mode .crosshair,body.focus-mode .glitch-overlay,body.focus-mode .shield-overlay{display:none!important;}
-body.focus-mode{background:#080B14!important;}
-.kali-console{position:fixed;inset:0;z-index:10002;display:none;align-items:center;justify-content:center;padding:1.5rem;background:rgba(3,7,15,.78);backdrop-filter:blur(8px);}
-.kali-console.open{display:flex;}
-.kali-console-box{width:min(100%,650px);border:1px solid rgba(59,130,246,.65);border-radius:5px;background:linear-gradient(145deg,#0B1628,#080B14);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 30px rgba(59,130,246,.14);overflow:hidden;}
-.kali-console-head{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#93C5FD;}
-.kali-close{width:25px;height:25px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--gray);cursor:pointer;font:500 1rem/1 'JetBrains Mono',monospace;}
-.kali-close:hover{color:#fff;border-color:#60A5FA;}
-.kali-console pre{margin:0;padding:1.3rem 1.1rem;color:#C3D0E0;font:400 .74rem/1.9 'JetBrains Mono',monospace;white-space:pre-wrap;}
-.kali-console .prompt{color:#60A5FA;}.kali-console .value{color:#BFDBFE;}
-@media(max-width:1450px){.nav-links{gap:1.1rem;}.kali-label{display:none;}.kali-action{width:30px;justify-content:center;padding:0;}}
-.nav-modes{display:flex;align-items:center;gap:.5rem;}
-.nav-mode{
-  background:transparent;border:1px solid var(--line);color:var(--dim);
-  height:30px;padding:0 .7rem;border-radius:2px;display:flex;align-items:center;gap:.4rem;
-  font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;
-  cursor:pointer;transition:all .2s;flex-shrink:0;
-}
-.nav-mode svg{width:15px;height:15px;flex-shrink:0;}
-.nav-mode:active{transform:scale(.94);}
-.nav-mode.invade:hover{color:var(--acc);border-color:rgba(59,130,246,.45);box-shadow:0 0 10px rgba(59,130,246,.18);}
-.nav-mode.defend:hover{color:#3B82F6;border-color:rgba(59,130,246,.45);box-shadow:0 0 10px rgba(59,130,246,.18);}
-.nav-mode.invade.active{color:#3B82F6;border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.1);box-shadow:0 0 12px rgba(59,130,246,.3);}
-.nav-mode.defend.active{color:#3B82F6;border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.1);box-shadow:0 0 12px rgba(59,130,246,.3);}
-@media(max-width:900px){.nav-mode span{display:none;}.nav-mode{padding:0;width:30px;justify-content:center;}}
-
-/* MODE THEMES - Invadir / Defender re-tint the whole page live */
-body.mode-invade{--acc:#3B82F6;--acc2:#60A5FA;}
-body.mode-invade::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:30;mix-blend-mode:overlay;
-  background:
-    repeating-linear-gradient(0deg,rgba(59,130,246,.05) 0px,rgba(59,130,246,.05) 1px,transparent 2px,transparent 4px),
-    radial-gradient(ellipse at center,transparent 50%,rgba(59,130,246,.22) 100%);
-  animation:invadeFlicker 3.6s infinite;
-}
-@keyframes invadeFlicker{0%,95%,100%{opacity:1;}96%{opacity:.72;}98%{opacity:1;}}
-
-body.mode-defend{--acc:#3B82F6;--acc2:#93C5FD;}
-body.mode-defend::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:30;mix-blend-mode:overlay;
-  background:
-    repeating-linear-gradient(90deg,rgba(59,130,246,.045) 0px,rgba(59,130,246,.045) 1px,transparent 2px,transparent 64px),
-    repeating-linear-gradient(0deg,rgba(59,130,246,.045) 0px,rgba(59,130,246,.045) 1px,transparent 2px,transparent 64px),
-    radial-gradient(ellipse at center,transparent 55%,rgba(59,130,246,.14) 100%);
-}
-
-/* SHIELD DEPLOY - transition effect when Defender mode engages */
-.shield-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
-.shield-flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(224,242,254,.9) 0%,rgba(125,211,252,.5) 35%,transparent 70%);opacity:0;}
-.shield-overlay.active .shield-flash{animation:shieldFlash 1.6s ease-out forwards;}
-@keyframes shieldFlash{0%{opacity:0;}12%{opacity:1;}100%{opacity:0;}}
-.shield-ring{
-  position:absolute;top:50%;left:50%;width:10px;height:10px;
-  border:5px solid rgba(59,130,246,.85);border-radius:50%;
-  transform:translate(-50%,-50%);opacity:0;box-shadow:0 0 30px rgba(59,130,246,.5);
-}
-.shield-overlay.active .shield-ring{animation:shieldRing 1.4s cubic-bezier(.1,.75,.25,1) forwards;}
-@keyframes shieldRing{0%{width:10px;height:10px;opacity:1;border-width:6px;}100%{width:160vmax;height:160vmax;opacity:0;border-width:1px;}}
-.shield-ring.r2{border-color:rgba(0,224,192,.6);}
-.shield-overlay.active .shield-ring.r2{animation:shieldRing2 1.8s cubic-bezier(.1,.75,.25,1) forwards;}
-@keyframes shieldRing2{0%{width:10px;height:10px;opacity:.9;border-width:5px;}100%{width:130vmax;height:130vmax;opacity:0;border-width:1px;}}
-.shield-text{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,3.2vw,2rem);
-  letter-spacing:.25em;color:#3B82F6;text-shadow:0 0 16px rgba(59,130,246,.8);
-  opacity:0;white-space:nowrap;
-}
-.shield-overlay.active .shield-text{animation:shieldTextShow 1.6s ease forwards;}
-@keyframes shieldTextShow{0%{opacity:0;}22%{opacity:0;}32%{opacity:1;}70%{opacity:1;}100%{opacity:0;}}
-
-@media (prefers-reduced-motion: reduce){
-  body.mode-invade::after{animation:none;}
-  .shield-overlay.active .shield-flash,.shield-overlay.active .shield-ring,.shield-overlay.active .shield-text{animation:none;opacity:0;}
-  .glitch-overlay.active *{animation:none;opacity:0;}
-  body.glitch-active{animation:none;filter:none;}
-}
-
-/* GLITCH SIGNAL - alien-interference effect on logo click */
-#nav-logo{cursor:pointer;}
-.glitch-overlay{position:fixed;inset:0;pointer-events:none;z-index:10001;overflow:hidden;opacity:0;}
-.glitch-overlay.active{opacity:1;animation:glitchToggle 1.8s steps(1) forwards;}
-@keyframes glitchToggle{0%{opacity:1;}96%{opacity:1;}100%{opacity:0;}}
-
-.glitch-noise{
-  position:absolute;inset:-4% ;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  mix-blend-mode:overlay;opacity:0;
-}
-.glitch-overlay.active .glitch-noise{animation:glitchNoise 1.8s steps(1) forwards;}
-@keyframes glitchNoise{
-  0%{opacity:.55;}10%{opacity:.15;}20%{opacity:.6;}30%{opacity:.2;}
-  40%{opacity:.65;}50%{opacity:.1;}60%{opacity:.5;}70%{opacity:.25;}
-  80%{opacity:.6;}90%{opacity:.15;}100%{opacity:0;}
-}
-
-.glitch-scan{
-  position:absolute;inset:0;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0px,rgba(0,0,0,.3) 1px,transparent 2px,transparent 4px);
-  mix-blend-mode:multiply;opacity:0;
-}
-.glitch-overlay.active .glitch-scan{animation:glitchScan 1.8s steps(1) forwards;}
-@keyframes glitchScan{0%{opacity:.5;}50%{opacity:.35;}90%{opacity:.5;}100%{opacity:0;}}
-
-.glitch-rgb{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;}
-.glitch-rgb.gr{background:rgba(255,20,60,.14);}
-.glitch-rgb.gc{background:rgba(20,220,255,.14);}
-.glitch-overlay.active .gr{animation:glitchRgbR 1.8s steps(1) forwards;}
-.glitch-overlay.active .gc{animation:glitchRgbC 1.8s steps(1) forwards;}
-@keyframes glitchRgbR{
-  0%{opacity:.5;transform:translateX(-6px);}12%{opacity:0;transform:translateX(0);}
-  30%{opacity:.6;transform:translateX(8px);}45%{opacity:0;}
-  62%{opacity:.5;transform:translateX(-5px);}78%{opacity:0;}
-  92%{opacity:.4;transform:translateX(4px);}100%{opacity:0;transform:translateX(0);}
-}
-@keyframes glitchRgbC{
-  0%{opacity:.5;transform:translateX(6px);}12%{opacity:0;transform:translateX(0);}
-  30%{opacity:.6;transform:translateX(-8px);}45%{opacity:0;}
-  62%{opacity:.5;transform:translateX(5px);}78%{opacity:0;}
-  92%{opacity:.4;transform:translateX(-4px);}100%{opacity:0;transform:translateX(0);}
-}
-
-.glitch-slice{
-  position:absolute;left:0;width:100%;
-  background:rgba(59,130,246,.1);mix-blend-mode:overlay;opacity:0;
-}
-.glitch-slice.s1{top:18%;height:6%;}
-.glitch-slice.s2{top:48%;height:9%;}
-.glitch-slice.s3{top:74%;height:5%;}
-.glitch-overlay.active .s1{animation:glitchSlice1 1.8s steps(1) forwards;}
-.glitch-overlay.active .s2{animation:glitchSlice2 1.8s steps(1) forwards;}
-.glitch-overlay.active .s3{animation:glitchSlice3 1.8s steps(1) forwards;}
-@keyframes glitchSlice1{
-  0%{opacity:0;}8%{opacity:.7;transform:translateX(-6%);}16%{opacity:0;}
-  40%{opacity:.6;transform:translateX(4%);}48%{opacity:0;}
-  70%{opacity:.5;transform:translateX(-3%);}80%{opacity:0;transform:translateX(0);}
-}
-@keyframes glitchSlice2{
-  0%{opacity:0;}14%{opacity:.6;transform:translateX(5%);}22%{opacity:0;}
-  46%{opacity:.7;transform:translateX(-7%);}55%{opacity:0;}
-  76%{opacity:.5;transform:translateX(3%);}86%{opacity:0;transform:translateX(0);}
-}
-@keyframes glitchSlice3{
-  0%{opacity:0;}20%{opacity:.6;transform:translateX(-4%);}28%{opacity:0;}
-  52%{opacity:.6;transform:translateX(6%);}60%{opacity:0;}
-  82%{opacity:.5;transform:translateX(-3%);}92%{opacity:0;transform:translateX(0);}
-}
-
-.glitch-text{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:'JetBrains Mono',monospace;font-size:clamp(1.2rem,4vw,2.4rem);
-  letter-spacing:.3em;color:var(--acc);text-shadow:0 0 14px rgba(59,130,246,.8),2px 0 #60A5FA,-2px 0 #60A5FA;
-  opacity:0;white-space:nowrap;
-}
-.glitch-overlay.active .glitch-text{animation:glitchTextShow 1.8s steps(1) forwards;}
-@keyframes glitchTextShow{
-  0%{opacity:0;}22%{opacity:0;}25%{opacity:1;}30%{opacity:0;}
-  55%{opacity:1;}60%{opacity:0;}62%{opacity:.8;}66%{opacity:0;}
-  100%{opacity:0;}
-}
-
-body.glitch-active{animation:glitchBodyFilter .09s steps(2) infinite;}
-@keyframes glitchBodyFilter{
-  0%{filter:none;}
-  50%{filter:contrast(1.35) saturate(1.6) hue-rotate(8deg);}
-}
-
-/* HERO */
-#hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;
-  padding:8rem 4rem 3rem;
-  position:relative;overflow:hidden;
-}
-.hero-grid{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);
-  background-size:55px 55px;
-  mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,black 30%,transparent 100%);
-}
-.hero-glow{
-  position:absolute;width:700px;height:700px;
-  background:radial-gradient(circle,rgba(59,130,246,.07) 0%,transparent 65%);
-  top:50%;left:40%;transform:translate(-50%,-50%);pointer-events:none;
-}
-.hero-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:.6rem;
-  font-family:'JetBrains Mono',monospace;font-size:.62rem;
-  color:var(--acc);border:1px solid rgba(59,130,246,.25);
-  padding:.35rem .9rem;border-radius:2px;margin-bottom:2.2rem;
-  animation:fadeUp .6s ease both;
-}
-.hero-tag span{color:var(--dim);}
-.hero-name{
-  font-family:'Orbitron',sans-serif;font-weight:900;
-  font-size:clamp(1.8rem,6vw,8rem);
-  line-height:1.15;letter-spacing:.005em;white-space:nowrap;
-  margin-bottom:1rem;
-  animation:fadeUp .6s .08s ease both;
-}
-.hero-name .acc{color:var(--acc);}
-.hero-name .gray{color:var(--gray);}
-.hero-sub{
-  font-family:'JetBrains Mono',monospace;font-size:.7rem;
-  color:var(--dim);letter-spacing:.22em;text-transform:uppercase;
-  margin-bottom:1.5rem;
-  animation:fadeUp .6s .16s ease both;
-}
-.hero-desc{
-  font-size:1rem;color:rgba(242,242,242,.55);
-  max-width:560px;line-height:1.75;
-  margin-bottom:2.5rem;
-  animation:fadeUp .6s .24s ease both;
-}
-.hero-btns{display:flex;gap:.85rem;animation:fadeUp .6s .32s ease both;}
-.btn-r{
-  padding:.85rem 2rem;background:var(--acc);color:#080B14;
-  font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;
-  letter-spacing:.07em;text-decoration:none;border-radius:2px;
-  transition:all .25s;
-}
-.btn-r:hover{background:var(--acc2);transform:translateY(-2px);box-shadow:0 8px 26px rgba(59,130,246,.35);}
-.btn-o{
-  padding:.85rem 2rem;border:1px solid var(--line);color:var(--gray);
-  font-family:'JetBrains Mono',monospace;font-size:.68rem;
-  letter-spacing:.07em;text-decoration:none;border-radius:2px;
-  transition:all .25s;
-}
-.btn-o:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px);}
-
-/* hero bottom bar */
-.hero-bar{
-  position:relative;z-index:2;margin-top:2.5rem;
-  display:flex;gap:3rem;align-items:center;justify-content:center;
-  border-top:1px solid var(--line);padding-top:1.5rem;
-  animation:fadeUp .6s .4s ease both;
-}
-.hb-item{display:flex;align-items:baseline;gap:.6rem;}
-.hb-n{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--acc);line-height:1;}
-.hb-l{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;}
-.hb-sep{width:1px;height:28px;background:var(--line);}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-
-/* SECTIONS */
-section{padding:6rem 4rem;border-top:1px solid var(--line);position:relative;}
-#sobre{border-top-color:rgba(255,255,255,.05);}
-section:nth-child(even){background:linear-gradient(180deg,rgba(26,18,18,.6) 0%,transparent 100%);}
-section:nth-child(odd){background:linear-gradient(180deg,transparent 0%,rgba(22,16,16,.4) 100%);}
-.s-label{
-  font-family:'JetBrains Mono',monospace;font-size:.6rem;
-  color:var(--acc);letter-spacing:.22em;text-transform:uppercase;
-  margin-bottom:.6rem;display:flex;align-items:center;gap:.65rem;
-}
-.s-label::before{content:'';width:22px;height:1px;background:var(--acc);}
-.s-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2.5rem,5vw,4.5rem);
-  letter-spacing:.04em;line-height:1;
-  margin-bottom:3.5rem;color:var(--white);
-}
-.s-title span{color:var(--acc);}
-
-/* SOBRE */
-.sobre-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;}
-.sobre-text p{color:rgba(242,242,242,.55);line-height:1.85;font-size:.95rem;margin-bottom:1rem;}
-.sobre-text p b{color:var(--white);font-weight:500;}
-.attr-list{margin-top:0;}
-.attr-row{
-  display:flex;align-items:center;gap:.9rem;
-  padding:.7rem 0;border-bottom:1px solid var(--line);
-  font-size:.85rem;color:rgba(242,242,242,.5);
-}
-.attr-row:last-child{border:none;}
-.attr-icon{width:1.3rem;text-align:center;display:inline-flex;align-items:center;justify-content:center;}
-.attr-icon::before{content:'';width:5px;height:5px;background:var(--acc);border-radius:1px;display:inline-block;}
-
-/* CARDS base */
-.card-hover{
-  background:linear-gradient(145deg,var(--card2) 0%,var(--card) 60%,#101827 100%);
-  border:1px solid var(--line);
-  border-radius:4px;transition:all .3s;
-}
-.card-hover:hover{border-color:rgba(59,130,246,.35);box-shadow:0 4px 24px rgba(56,189,248,.06);}
-
-/* XP */
-.xp-list{display:flex;flex-direction:column;gap:1rem;}
-.xp-card{
-  display:grid;grid-template-columns:140px 1fr;gap:2rem;
-  padding:1.8rem 2rem;
-  opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,border-color .3s,box-shadow .3s;
-}
-.xp-card.visible{opacity:1;transform:translateY(0);}
-.xp-period{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--acc);line-height:1.6;}
-.xp-company{font-size:.75rem;color:var(--dim);margin-top:.35rem;line-height:1.5;}
-.xp-role{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:.5rem;}
-.xp-desc{font-size:.85rem;color:rgba(242,242,242,.5);line-height:1.7;margin-bottom:.9rem;}
-.xp-desc ul{padding-left:1.1rem;margin-top:.4rem;}
-.xp-desc li{margin-bottom:.3rem;}
-.xp-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
-.xtag{
-  font-family:'JetBrains Mono',monospace;font-size:.58rem;
-  color:var(--dim);background:rgba(255,255,255,.03);
-  border:1px solid var(--line);padding:.22rem .6rem;border-radius:2px;
-  transition:all .2s;
-}
-.xtag:hover{color:var(--acc);border-color:rgba(59,130,246,.3);}
-
-/* SKILLS */
-.sk-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;}
-.sk-card{
-  padding:1.25rem 1.4rem;
-  opacity:0;transform:translateY(12px);
-  transition:opacity .45s ease,transform .45s ease,border-color .3s;
-}
-.sk-card.visible{opacity:1;transform:translateY(0);}
-.sk-card:hover{border-color:rgba(59,130,246,.35);transform:translateY(-3px);}
-.sk-name{font-size:.8rem;font-weight:500;color:rgba(242,242,242,.7);margin-bottom:.8rem;}
-.sk-track{height:2px;background:var(--line);border-radius:1px;overflow:hidden;}
-.sk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:1px;transition:width 1.1s cubic-bezier(.4,0,.2,1);}
-
-/* STACK / TOOLS */
-.stack-block{margin-top:3rem;}
-.stack-sub{
-  font-family:'JetBrains Mono',monospace;font-size:.62rem;
-  color:var(--dim);letter-spacing:.16em;text-transform:uppercase;
-  margin-bottom:.9rem;
-}
-.stack-row{display:flex;flex-wrap:wrap;gap:.6rem;}
-.stack-chip{
-  font-family:'JetBrains Mono',monospace;font-size:.68rem;
-  color:var(--gray);background:var(--card2);
-  border:1px solid var(--line);padding:.45rem 1.05rem;border-radius:2px;
-  transition:all .2s;
-}
-.stack-chip:hover{border-color:rgba(59,130,246,.35);color:var(--acc);}
-
-/* ARSENAL */
-.arsenal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem 2.5rem;margin-bottom:2.2rem;}
-.arsenal-cat{padding-bottom:.5rem;}
-.arsenal-os-title{
-  font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;
-  letter-spacing:.12em;margin:2.4rem 0 1.2rem;padding-bottom:.6rem;
-  border-bottom:1px solid var(--line);
-}
-.arsenal-os-title.acc-linux{color:var(--acc);}
-.arsenal-os-title.acc-windows{color:var(--acc);}
-.arsenal-title{
-  font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.03em;
-  color:var(--white);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;
-}
-.arsenal-title .dash{color:var(--acc);}
-
-/* FORMAÇÃO */
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.edu-card{
-  padding:1.8rem 2rem;
-  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,border-color .3s;
-}
-.edu-card.visible{opacity:1;transform:translateY(0);}
-.edu-badge{
-  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.55rem;
-  color:var(--acc);border:1px solid rgba(59,130,246,.25);
-  padding:.18rem .6rem;border-radius:2px;margin-bottom:.9rem;
-}
-.edu-curso{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;margin-bottom:.3rem;}
-.edu-inst{font-size:.82rem;color:var(--acc);margin-bottom:.4rem;}
-.edu-per{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);}
-
-/* CERTS */
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.75rem;}
-.cert-card{
-  padding:1.3rem 1.5rem;display:flex;align-items:flex-start;gap:.9rem;
-  opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s ease,border-color .3s;
-}
-.cert-card.visible{opacity:1;transform:translateX(0);}
-.cert-card:hover{border-color:rgba(59,130,246,.35);transform:translateY(-2px);}
-.cert-sq{width:6px;height:6px;background:var(--acc);border-radius:1px;flex-shrink:0;margin-top:.35rem;}
-.cert-name{font-size:.85rem;font-weight:500;margin-bottom:.28rem;}
-.cert-meta{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);}
-
-/* CONTATO */
-#contato{background:var(--bg2);}
-.ct-box{max-width:650px;}
-.ct-box p{color:rgba(242,242,242,.5);line-height:1.8;font-size:.95rem;margin-bottom:2rem;}
-.ct-rows{display:flex;flex-direction:column;gap:.65rem;}
-.ct-row{
-  display:flex;align-items:center;gap:1rem;
-  background:linear-gradient(90deg,var(--card2) 0%,var(--card) 100%);
-  border:1px solid var(--line);
-  border-radius:3px;padding:.95rem 1.4rem;
-  font-size:.88rem;color:rgba(242,242,242,.6);
-  transition:all .25s;text-decoration:none;
-}
-.ct-row:hover{border-color:rgba(59,130,246,.35);color:var(--white);}
-.ct-icon{
-  width:32px;height:32px;background:rgba(56,189,248,.08);
-  border:1px solid rgba(59,130,246,.18);border-radius:3px;
-  display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;
-}
-.ct-icon::before{content:'';width:7px;height:7px;background:var(--acc);border-radius:1px;}
-
-/* FOOTER */
-footer{
-  border-top:1px solid var(--line);
-  padding:1.6rem 4rem;
-  display:flex;justify-content:space-between;align-items:center;
-  background:linear-gradient(90deg,#0A1220 0%,#121D2E 50%,#0A1220 100%);
-}
-footer p{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);}
-footer span{color:var(--acc);}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-@media(max-width:768px){
-  .crosshair{display:none;}
-  body{cursor:auto;}
-
-  nav{padding:1rem 1.2rem;flex-wrap:wrap;row-gap:.6rem;}
-  .nav-logo{width:44px;height:44px;}
-  .ls-text{font-size:.58rem;}
-  .nav-links{display:none;}
-  .nav-right{gap:.6rem;margin-left:auto;}
-  .kali-tools{gap:.35rem;}
-  .kali-action{width:31px;height:31px;padding:0;justify-content:center;}
-  .nav-modes{gap:.3rem;}
-  .nav-mode{width:32px;height:32px;}
-  .nav-pill{font-size:.55rem;padding:.3rem .6rem;white-space:nowrap;}
-  .rt-btn{width:24px;height:24px;}
-
-  #hero{padding:6rem 1.5rem 9rem;}
-  .hero-name{font-size:clamp(1.05rem,5.4vw,1.7rem);line-height:1.2;white-space:normal;}
-  .hero-sub{font-size:.6rem;letter-spacing:.12em;}
-  .hero-desc{font-size:.9rem;max-width:100%;}
-  .hero-btns{flex-direction:column;gap:.65rem;}
-  .btn-r,.btn-o{text-align:center;padding:.85rem 1.5rem;font-size:.65rem;}
-
-  .hero-bar{
-    margin:1.5rem -1.5rem 0;padding:1rem 1.5rem 0;
-    overflow-x:auto;gap:1.5rem;flex-wrap:nowrap;
-    border-top:1px solid var(--line);
-  }
-  .hb-item{flex-shrink:0;}
-  .hb-n{font-size:1.8rem;}
-  .hb-l{font-size:.5rem;}
-
-  section{padding:3.5rem 1.5rem;}
-  .s-title{font-size:clamp(2rem,8vw,3rem);margin-bottom:2rem;}
-
-  .sobre-wrap{grid-template-columns:1fr;gap:2rem;}
-  .sobre-text p{font-size:.9rem;}
-  .attr-row{font-size:.82rem;}
-
-  .xp-card{grid-template-columns:1fr;gap:.6rem;padding:1.2rem 1.2rem;}
-  .xp-role{font-size:1.25rem;}
-  .xp-desc{font-size:.82rem;}
-  .xp-period{font-size:.6rem;}
-  .xp-company{font-size:.72rem;}
-  .xtag{font-size:.56rem;}
-
-  .sk-wrap{grid-template-columns:1fr 1fr;}
-  .sk-name{font-size:.75rem;}
-
-  .edu-grid{grid-template-columns:1fr;gap:1rem;}
-  .edu-card{padding:1.4rem 1.4rem;}
-  .edu-curso{font-size:1.1rem;}
-
-  .cert-grid{grid-template-columns:1fr;}
-  .cert-name{font-size:.82rem;}
-
-  .ct-box p{font-size:.88rem;}
-  .ct-row{font-size:.82rem;padding:.8rem 1rem;}
-
-  footer{padding:1.5rem;flex-direction:column;gap:.4rem;text-align:center;}
-  footer p{font-size:.58rem;}
-}
-</style>
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://pedrosilvamalheiros.github.io/Portfolio/">
+<meta property="og:title" content="Pedro Silva Malheiros">
+<meta property="og:description" content="Redes, segurança e desenvolvimento. Estagiário de TI e estudante de Engenharia de Software.">
+<meta property="og:image" content="https://pedrosilvamalheiros.github.io/Portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-<canvas id="matrix-bg"></canvas>
+<header class="top wrap">
+  <a class="brand" href="#conteudo">Pedro Malheiros</a>
+  <nav aria-label="Seções">
+    <a href="#trabalho">Trabalho</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#estudos">Estudos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
 
-<div class="crosshair" id="crosshair">
-  <div class="ch-circle"></div>
-  <div class="ch-line ch-top"></div>
-  <div class="ch-line ch-bottom"></div>
-  <div class="ch-line ch-left"></div>
-  <div class="ch-line ch-right"></div>
-  <div class="ch-tick t1"></div>
-  <div class="ch-tick t2"></div>
-  <div class="ch-tick t3"></div>
-  <div class="ch-tick t4"></div>
-  <div class="ch-dot"></div>
-</div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo" id="nav-logo" role="button" tabindex="0" title="???" aria-label="Sinal detectado">
-    <span class="ls-ring"></span>
-    <span class="ls-h"></span>
-    <span class="ls-v"></span>
-    <span class="ls-text">PSM</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#experiencia">Experiência</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#formacao">Formação</a></li>
-    <li><a href="#certificados">Certificados</a></li>
-    <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#contato">Contato</a></li>
-  </ul>
-  <div class="nav-right">
-  <div class="kali-tools" aria-label="Ferramentas do portfólio">
-    <button class="kali-action" id="kali-console-btn" type="button" aria-expanded="false" title="Abrir Kali Console"><span class="kali-icon">⌘</span><span class="kali-label">Kali Console</span></button>
-    <a class="kali-action" href="#skills" title="Ver Arsenal de competências"><span class="kali-icon">◈</span><span class="kali-label">Arsenal</span></a>
-    <button class="kali-action" id="focus-mode-btn" type="button" aria-pressed="false" title="Ativar modo foco"><span class="kali-icon">◌</span><span class="kali-label">Modo Foco</span></button>
-  </div>
-  <div class="nav-pill">Aberto a projetos de segurança</div>
-  </div>
-</nav>
-
-<div class="shield-overlay" id="shield-overlay">
-  <div class="shield-flash"></div>
-  <div class="shield-ring"></div>
-  <div class="shield-ring r2"></div>
-  <div class="shield-text">FIREWALL ATIVO</div>
-</div>
-<div class="glitch-overlay" id="glitch-overlay">
-  <div class="glitch-noise"></div>
-  <div class="glitch-scan"></div>
-  <div class="glitch-rgb gr"></div>
-  <div class="glitch-rgb gc"></div>
-  <div class="glitch-slice s1"></div>
-  <div class="glitch-slice s2"></div>
-  <div class="glitch-slice s3"></div>
-  <div class="glitch-text">SIGNAL LOST</div>
-</div>
-<div class="kali-console" id="kali-console" role="dialog" aria-modal="true" aria-label="Kali Console" aria-hidden="true">
-  <div class="kali-console-box">
-    <div class="kali-console-head"><span>kali@pedro-portfolio:~$</span><button class="kali-close" id="kali-console-close" type="button" aria-label="Fechar console">×</button></div>
-    <pre><span class="prompt">$ whoami</span>
-<span class="value">Pedro Silva Malheiros</span>
-<span class="prompt">$ role</span>
-<span class="value">Estagiário de TI · Estudante de Engenharia de Software</span>
-<span class="prompt">$ focus</span>
-<span class="value">Cibersegurança · Linux · Python · Redes</span>
-<span class="prompt">$ status</span>
-<span class="value">Aberto a oportunidades em TI e Cibersegurança</span></pre>
-  </div>
-</div>
-
-<!-- HERO -->
-<section id="hero" style="border:none;">
-  <div class="hero-grid"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-inner">
-    <div class="hero-tag">✦ <span>Portfólio Profissional</span> · 2026</div>
-    <div class="hero-name">
-      PEDRO <span class="acc">SILVA</span> <span class="gray">MALHEIROS</span>
+<main id="conteudo">
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>Pedro Silva Malheiros</h1>
+      <p class="lead">Faço estágio em TI na Prefeitura de Paraíba do Sul, onde cuido de computadores, redes e firewalls. À noite, curso Engenharia de Software.</p>
+      <p>Procuro estágio em cibersegurança. Também gosto de construir sites, e este é um deles.</p>
+      <p class="actions">
+        <a class="button" href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" rel="noopener noreferrer">Conversar no LinkedIn</a>
+        <a href="https://github.com/pedrosilvamalheiros" target="_blank" rel="noopener noreferrer">Ver meu GitHub</a>
+      </p>
     </div>
 
-    <div class="rt-panels" id="rt-panels">
-      <div class="rt-panel" id="rt-panel">
-        <div class="rt-head" id="rt-head">
-          <div class="rt-head-l">
-            <span class="rt-dot"></span>
-            <span class="rt-title">pentest@lab</span>
-          </div>
-          <div class="rt-head-r">
-            <span class="rt-badge" id="rt-badge">AGUARDANDO</span>
-            <button class="rt-btn" id="rt-restart" title="Reiniciar simulação" type="button">↻</button>
-            <button class="rt-btn" id="rt-min" title="Minimizar" type="button">−</button>
-          </div>
-        </div>
-        <div class="rt-body" id="rt-body">
-          <div class="rt-log" id="rt-log">
-            <div class="rt-start-wrap">
-              <button class="rt-start-btn" id="rt-start-btn" type="button">▶ START SCAN</button>
-              <div class="rt-start-hint">Simular operação de Red Team em tempo real</div>
-            </div>
-          </div>
-        </div>
+    <div class="lab">
+      <div class="map" role="group" aria-label="Mapa de rede ilustrativo. Escolha um item para ver o que faço com ele.">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wan" d="M17 14H45V48"/>
+          <path class="vpn" d="M83 14H55V48"/>
+          <path class="mon" d="M50 48H17V84"/>
+          <path class="lan" d="M50 48V84M17 87H83"/>
+        </svg>
+        <button type="button" class="node wan" data-panel="p-internet">Internet</button>
+        <button type="button" class="node vpn" data-panel="p-vpn">VPN</button>
+        <button type="button" class="node mon" data-panel="p-monitor">Alertas</button>
+        <button type="button" class="node fw" data-panel="p-firewall">Firewall</button>
+        <button type="button" class="node lan pc" data-panel="p-pcs">Micros</button>
+        <button type="button" class="node lan sw" data-panel="p-rede">Rede local</button>
+        <button type="button" class="node lan pr" data-panel="p-print">Periféricos</button>
       </div>
 
-      <div class="rt-panel rt-blue" id="bt-panel">
-        <div class="rt-head">
-          <div class="rt-head-l">
-            <span class="rt-dot bt-dot"></span>
-            <span class="rt-title">soc@watch</span>
-          </div>
-          <div class="rt-head-r">
-            <span class="rt-badge bt-badge" id="bt-badge">STANDBY</span>
-            <button class="rt-btn" id="bt-min" title="Minimizar" type="button">−</button>
-          </div>
+      <div class="detail">
+        <div class="panels" aria-live="polite">
+          <article id="p-firewall">
+            <h2>Firewall</h2>
+            <p>Configuro firewalls OPNsense e roteadores MikroTik, com as regras do que pode entrar e sair da rede.</p>
+          </article>
+          <article id="p-internet">
+            <h2>Internet</h2>
+            <p>É daqui que vem o tráfego de fora. O firewall fica na entrada para filtrar esse acesso antes da rede local.</p>
+          </article>
+          <article id="p-vpn">
+            <h2>VPN</h2>
+            <p>Configuro VPN no MikroTik para que o acesso de fora passe por uma conexão protegida.</p>
+          </article>
+          <article id="p-monitor">
+            <h2>Alertas</h2>
+            <p>Acompanho no Wazuh os alertas de segurança gerados pelos equipamentos monitorados.</p>
+          </article>
+          <article id="p-pcs">
+            <h2>Micros</h2>
+            <p>Monto, conserto e configuro computadores e notebooks, do hardware ao sistema operacional.</p>
+          </article>
+          <article id="p-rede">
+            <h2>Rede local</h2>
+            <p>Dou apoio à infraestrutura que liga os equipamentos entre si e ao restante da rede.</p>
+          </article>
+          <article id="p-print">
+            <h2>Periféricos</h2>
+            <p>Configuro e mantenho impressoras e outros periféricos usados no dia a dia.</p>
+          </article>
         </div>
-        <div class="rt-body" id="bt-body">
-          <div class="rt-log" id="bt-log">
-            <div class="rt-start-wrap">
-              <div class="rt-start-hint">Aguardando início da operação Red Team para iniciar o monitoramento (SOC)</div>
-            </div>
-          </div>
-        </div>
+        <pre class="source" tabindex="0" aria-label="Código HTML do item escolhido" hidden><code></code></pre>
+        <button type="button" class="toggle" hidden>Ver o código deste item</button>
+        <p class="note">Mapa ilustrativo. Não representa a rede real da prefeitura.</p>
       </div>
     </div>
+  </section>
 
-    <div class="hero-sub">Cibersegurança · TI · Estudante · Paraíba do Sul, RJ</div>
-    <p class="hero-desc">
-      Estudante de Engenharia de Software (4º período) e Estagiário de TI na Prefeitura de Paraíba do Sul, com interesse em Cibersegurança e Pentest. Estudo Linux, Python e infraestrutura de redes, em busca de aprendizado contínuo e crescimento na área de segurança da informação.
-    </p>
-    <div class="hero-btns">
-      <a href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" class="btn-r">Fale comigo →</a>
-      <a href="#experiencia" class="btn-o">Ver Experiências ↓</a>
-    </div>
-  </div>
-  <div class="hero-bar">
-    <div class="hb-item"><div class="hb-n">4º</div><div class="hb-l">Período em<br>Eng. de Software</div></div>
-    <div class="hb-sep"></div>
-    <div class="hb-item"><div class="hb-n">2</div><div class="hb-l">Experiências<br>profissionais</div></div>
-    <div class="hb-sep"></div>
-    <div class="hb-item"><div class="hb-n">2</div><div class="hb-l">Certificações<br>em andamento</div></div>
-    <div class="hb-sep"></div>
-    <div class="hb-item"><div class="hb-n">2028</div><div class="hb-l">Previsão de<br>conclusão</div></div>
-  </div>
-</section>
-
-<!-- SOBRE -->
-<section id="sobre">
-  <div class="s-label">01 Sobre</div>
-  <div class="s-title">QUEM SOU <span>EU</span></div>
-  <div class="sobre-wrap reveal">
-    <div class="sobre-text">
-      <p>Sou <b>Pedro Silva Malheiros</b>, de Paraíba do Sul, Rio de Janeiro. Estou no 4º período de <b>Engenharia de Software</b> na Universidade Severino Sombra (USS) e atuo como <b>Estagiário de TI</b> na Secretaria de Tecnologia da Prefeitura Municipal de Paraíba do Sul.</p>
-      <p>No dia a dia, dou suporte técnico aos usuários, faço manutenção preventiva e corretiva de computadores e notebooks, instalo e configuro sistemas operacionais e softwares. Atualmente também atuo na proteção e configuração da rede da Secretaria de Educação, com MikroTik (regras de firewall e VPN) e monitoramento de segurança pelo Wazuh.</p>
-      <p>Tenho interesse crescente em <b>Cibersegurança</b>, com foco em Pentest. Estudo Linux e Python por conta própria e estou avançando em certificações na área, buscando aprendizado contínuo e uma futura atuação como analista de segurança.</p>
-    </div>
-    <div>
-      <div class="attr-list">
-        <div class="attr-row"><span class="attr-icon"></span>Paraíba do Sul, Rio de Janeiro</div>
-        <div class="attr-row"><span class="attr-icon"></span>Estagiário de TI, Prefeitura de Paraíba do Sul</div>
-        <div class="attr-row"><span class="attr-icon"></span>Estudante de Engenharia de Software, USS</div>
-        <div class="attr-row"><span class="attr-icon"></span>Interesse em Cibersegurança · Pentest</div>
-        <div class="attr-row"><span class="attr-icon"></span>Google Cybersecurity, Coursera</div>
-        <div class="attr-row"><span class="attr-icon"></span>Cibersegurança, Santander/DIO</div>
-        <div class="attr-row"><span class="attr-icon"></span>Blue Team Fundamentals, CyberWarFare Labs</div>
+  <section id="trabalho" class="band">
+    <div class="wrap">
+      <h2>Trabalho</h2>
+      <div class="job">
+        <div>
+          <h3>Estagiário de TI</h3>
+          <p>Secretaria de Tecnologia, Prefeitura de Paraíba do Sul</p>
+          <p class="when">Desde fevereiro de 2026</p>
+        </div>
+        <dl class="duties">
+          <div><dt>Redes e segurança</dt><dd>Configuração de firewalls OPNsense e roteadores MikroTik, regras de acesso e VPN. Acompanhamento de alertas no Wazuh.</dd></div>
+          <div><dt>Suporte</dt><dd>Atendimento aos usuários e resolução de chamados. Instalação e atualização de sistemas operacionais e programas.</dd></div>
+          <div><dt>Equipamentos</dt><dd>Diagnóstico, montagem e troca de componentes. Manutenção preventiva e corretiva. Controle dos equipamentos de TI.</dd></div>
+        </dl>
+      </div>
+      <div class="job">
+        <div>
+          <h3>Jovem Aprendiz</h3>
+          <p>ELC Produtos de Segurança</p>
+          <p class="when">2021</p>
+        </div>
+        <p>Apoio à manutenção industrial e uso de instrumentos de medição.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- EXPERIÊNCIA -->
-<section id="experiencia" style="background:var(--bg2);">
-  <div class="s-label">02 Experiência</div>
-  <div class="s-title">ONDE <span>TRABALHEI</span></div>
-  <div class="xp-list">
+  <section id="projetos" class="wrap">
+    <h2>Projetos</h2>
+    <div class="projects">
+      <article>
+        <h3>Este portfólio</h3>
+        <p>Site escrito em HTML, CSS e JavaScript, com apoio do Claude, uma ferramenta de IA. A ideia é simples: pouco código, fácil de revisar.</p>
+        <ul>
+          <li>Sem bibliotecas, cookies ou rastreadores.</li>
+          <li>Uma política de segurança (CSP) bloqueia scripts de fora do site.</li>
+          <li>Funciona no celular, pelo teclado e sem JavaScript.</li>
+        </ul>
+        <p><a href="https://github.com/pedrosilvamalheiros/Portfolio" target="_blank" rel="noopener noreferrer">Ver o código no GitHub</a></p>
+      </article>
+      <article>
+        <h3>Aplicativo de serviços informais</h3>
+        <p>Projeto acadêmico que aproxima clientes de pedreiros, eletricistas, mecânicos e outros prestadores de serviço. O foco é facilitar a busca e a contratação.</p>
+      </article>
+    </div>
+  </section>
 
-    <div class="xp-card card-hover">
+  <section id="estudos" class="wrap">
+    <h2>Estudos</h2>
+    <div class="degree">
+      <h3>Engenharia de Software</h3>
+      <p>Universidade Severino Sombra (USS). Estou no 5º período, no turno da noite, com conclusão prevista para 2028.</p>
+    </div>
+    <div class="courses">
       <div>
-        <div class="xp-period">FEV 2026<br>→ ATUAL</div>
-        <div class="xp-company">Secretaria de Tecnologia<br>Prefeitura de Paraíba do Sul</div>
+        <h3>Cursos em andamento</h3>
+        <ul>
+          <li><b>CRTA</b> <span>CyberWarFare Labs</span></li>
+          <li><b>Analista de Cibersegurança</b> <span>Cisco</span></li>
+          <li><b>Técnico em Redes</b> <span>Cisco</span></li>
+        </ul>
       </div>
       <div>
-        <div class="xp-role">Estagiário de TI</div>
-        <div class="xp-desc">
-          Suporte técnico aos usuários, com atendimento e resolução de chamados. Manutenção preventiva e corretiva de computadores e notebooks. Instalação, configuração e atualização de sistemas operacionais e softwares.
-          <ul>
-            <li><strong>Proteção e configuração da rede da Secretaria de Educação, com MikroTik: regras de firewall e VPN</strong></li>
-            <li><strong>Monitoramento de segurança com Wazuh, acompanhando alertas</strong></li>
-            <li>Configuração e manutenção de impressoras e periféricos</li>
-            <li>Montagem, substituição e instalação de componentes de hardware</li>
-            <li>Diagnóstico e solução de problemas em equipamentos de informática</li>
-          </ul>
-        </div>
-        <div class="xp-tags">
-          <span class="xtag">Suporte Técnico</span><span class="xtag">Manutenção de Hardware</span>
-          <span class="xtag">Redes</span><span class="xtag">MikroTik</span>
-          <span class="xtag">Firewall</span><span class="xtag">VPN</span>
-          <span class="xtag">Wazuh</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="xp-card card-hover">
-      <div>
-        <div class="xp-period">2021</div>
-        <div class="xp-company">ELC Produtos de Segurança<br>Ind. e Com. LTDA</div>
+        <h3>Cursos concluídos</h3>
+        <ul>
+          <li><b>Google Cybersecurity</b> <span>Coursera</span></li>
+          <li><b>Santander Cibersegurança</b> <span>DIO</span></li>
+          <li><b>Blue Team Fundamentals</b> <span>CyberWarFare Labs</span></li>
+          <li><b>Informática Básica</b></li>
+        </ul>
       </div>
       <div>
-        <div class="xp-role">Jovem Aprendiz</div>
-        <div class="xp-desc">Apoio em atividades de manutenção industrial e utilização de instrumentos de medição, com desenvolvimento de disciplina e trabalho em equipe.</div>
-        <div class="xp-tags">
-          <span class="xtag">Manutenção Industrial</span><span class="xtag">Trabalho em Equipe</span>
-          <span class="xtag">Disciplina</span>
-        </div>
+        <h3>O que mais uso e estudo</h3>
+        <ul>
+          <li><b>Programação</b> <span>Python, HTML, CSS, Git e GitHub</span></li>
+          <li><b>Sistemas</b> <span>Linux, Word e Excel</span></li>
+          <li><b>Inglês</b> <span>Intermediário</span></li>
+        </ul>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="s-label">03 Competências</div>
-  <div class="s-title">MINHAS <span>HABILIDADES</span></div>
-  <div class="sk-wrap">
-    <div class="sk-card card-hover"><div class="sk-name">Python</div><div class="sk-track"><div class="sk-fill" data-w="65"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Linux</div><div class="sk-track"><div class="sk-fill" data-w="60"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Lógica de Programação</div><div class="sk-track"><div class="sk-fill" data-w="65"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Infraestrutura de Redes</div><div class="sk-track"><div class="sk-fill" data-w="55"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Cibersegurança (Júnior)</div><div class="sk-track"><div class="sk-fill" data-w="40"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Front-End (HTML/CSS)</div><div class="sk-track"><div class="sk-fill" data-w="45"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Pacote Office (Word/Excel)</div><div class="sk-track"><div class="sk-fill" data-w="70"></div></div></div>
-    <div class="sk-card card-hover"><div class="sk-name">Git & GitHub</div><div class="sk-track"><div class="sk-fill" data-w="50"></div></div></div>
-  </div>
-
-
-  <div class="stack-block">
-    <div class="stack-sub">Redes & Segurança (Estágio)</div>
-    <div class="stack-row">
-      <span class="stack-chip">MikroTik</span>
-      <span class="stack-chip">Firewall</span>
-      <span class="stack-chip">VPN</span>
-      <span class="stack-chip">Wazuh</span>
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <h2>Tem uma vaga ou um projeto? Fale comigo.</h2>
+      <ul>
+        <li><a href="mailto:pedrosilvamalheiros@gmail.com">pedrosilvamalheiros@gmail.com</a></li>
+        <li><a href="https://wa.link/grw5d4" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/pedrosilvamalheiros" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p>Paraíba do Sul, Rio de Janeiro</p>
     </div>
-  </div>
-
-  <div class="stack-block">
-    <div class="stack-sub">Trilha de Estudos em Cibersegurança</div>
-    <div class="stack-row">
-      <span class="stack-chip">Google Cybersecurity</span>
-      <span class="stack-chip">Santander Cibersegurança (DIO)</span>
-      <span class="stack-chip">Blue Team Fundamentals (CyberWarFare Labs)</span>
-      <span class="stack-chip">Técnico em Redes (Cisco)</span>
-      <span class="stack-chip">Analista de Cibersegurança (Cisco)</span>
-    </div>
-  </div>
-
-  <div class="stack-block">
-    <div class="stack-sub">Competências Comportamentais</div>
-    <div class="stack-row">
-      <span class="stack-chip">Facilidade de Aprendizado</span>
-      <span class="stack-chip">Trabalho em Equipe</span>
-      <span class="stack-chip">Comunicação</span>
-      <span class="stack-chip">Proatividade</span>
-      <span class="stack-chip">Organização</span>
-    </div>
-  </div>
-</section>
-
-<!-- FORMAÇÃO -->
-<section id="formacao">
-  <div class="s-label">04 Formação</div>
-  <div class="s-title">EDUCAÇÃO <span>ACADÊMICA</span></div>
-  <div class="edu-grid">
-    <div class="edu-card card-hover">
-      <div class="edu-badge">Em andamento</div>
-      <div class="edu-curso">Bacharelado em Engenharia de Software</div>
-      <div class="edu-inst">Universidade Severino Sombra (USS)</div>
-      <div class="edu-per">4º período · Noturno · Previsão 2028</div>
-    </div>
-    <div class="edu-card card-hover">
-      <div class="edu-badge">Concluído</div>
-      <div class="edu-curso">Ensino Médio Completo</div>
-      <div class="edu-inst">Colégio Ruy Barbosa</div>
-      <div class="edu-per">Concluído</div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICADOS -->
-<section id="certificados">
-  <div class="s-label">05 Certificados</div>
-  <div class="s-title">TRILHAS <span>CONCLUÍDAS</span></div>
-  <div class="cert-grid">
-    <div class="cert-card card-hover">
-      <div class="cert-sq"></div>
-      <div><div class="cert-name">Google Cybersecurity</div><div class="cert-meta">Coursera · Concluído</div></div>
-    </div>
-    <div class="cert-card card-hover">
-      <div class="cert-sq"></div>
-      <div><div class="cert-name">Santander Cibersegurança</div><div class="cert-meta">DIO · Concluído</div></div>
-    </div>
-    <div class="cert-card card-hover">
-      <div class="cert-sq"></div>
-      <div><div class="cert-name">Blue Team Fundamentals</div><div class="cert-meta">CyberWarFare Labs · Concluído</div></div>
-    </div>
-    <div class="cert-card card-hover">
-      <div class="cert-sq"></div>
-      <div><div class="cert-name">Técnico em Redes</div><div class="cert-meta">Cisco · Em andamento · Previsão Nov 2026</div></div>
-    </div>
-    <div class="cert-card card-hover">
-      <div class="cert-sq"></div>
-      <div><div class="cert-name">Analista de Cibersegurança</div><div class="cert-meta">Cisco · Em andamento · Previsão Dez 2026</div></div>
-    </div>
-    <div class="cert-card card-hover">
-      <div class="cert-sq"></div>
-      <div><div class="cert-name">Informática Básica</div><div class="cert-meta">Concluído</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJETOS -->
-<section id="projetos">
-  <div class="s-label">06 Projetos</div>
-  <div class="s-title">O QUE JÁ <span>CONSTRUÍ</span></div>
-  <div class="xp-list">
-
-    <div class="xp-card card-hover">
-      <div>
-        <div class="xp-period">PROJETO<br>ACADÊMICO</div>
-        <div class="xp-company">Universidade Severino Sombra<br>Engenharia de Software</div>
-      </div>
-      <div>
-        <div class="xp-role">App de Contratação de Serviços Informais</div>
-        <div class="xp-desc">Desenvolvimento de um aplicativo voltado à conexão entre clientes e prestadores de serviços informais, como pedreiros, eletricistas e mecânicos, com foco em facilitar a busca e a contratação desses profissionais.</div>
-        <div class="xp-tags">
-          <span class="xtag">Projeto Acadêmico</span><span class="xtag">Lógica de Programação</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato">
-  <div class="s-label">07 Contato</div>
-  <div class="s-title">VAMOS <span>CONVERSAR?</span></div>
-  <div class="ct-box reveal">
-    <p>Estou em busca de oportunidades de estágio em Cibersegurança e TI. Entre em contato pelo LinkedIn, GitHub, WhatsApp ou e-mail!</p>
-    <div class="ct-rows">
-      <a href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" class="ct-row"><div class="ct-icon"></div>LinkedIn →</a>
-      <a href="https://github.com/pedrosilvamalheiros" target="_blank" class="ct-row"><div class="ct-icon"></div>GitHub →</a>
-      <a href="https://wa.link/grw5d4" target="_blank" class="ct-row"><div class="ct-icon"></div>WhatsApp →</a>
-      <a href="mailto:pedrosilvamalheiros@gmail.com" class="ct-row"><div class="ct-icon"></div>E-mail →</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 <span>Pedro Silva Malheiros</span> · Todos os direitos reservados</p>
-  <p>Paraíba do Sul <span>·</span> Rio de Janeiro <span>·</span> Brasil</p>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-// Guard against GSAP/ScrollTrigger failing to load (CDN block, ad-blocker, firewall, offline).
-// Everything below this point must keep working even if the CDN scripts above never arrive.
-if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-  try { gsap.registerPlugin(ScrollTrigger); } catch(e) {}
-}
-
-// MATRIX RAIN - interactive digital-rain background
-(function(){
-  const canvas = document.getElementById('matrix-bg');
-  const ctx = canvas.getContext('2d');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const chars = 'アイウエオカキクケコサシスセソ0123456789ABCDEF#$%&*+-<>/\\';
-  const fontSize = 15;
-  let cols, drops, mouseX = -1000, mouseY = -1000;
-
-  // Theme state - swapped live by the Invadir/Defender buttons below.
-  let matMain = '#3B82F6', matNear = '#DBEAFE', matSpeed = 1;
-  window.__setMatrixTheme = function(mode){
-    if(mode === 'invade'){ matMain = '#3B82F6'; matNear = '#ffffff'; matSpeed = 1.55; }
-    else if(mode === 'defend'){ matMain = '#3B82F6'; matNear = '#EEF4FF'; matSpeed = 0.7; }
-    else { matMain = '#3B82F6'; matNear = '#DBEAFE'; matSpeed = 1; }
-  };
-
-  function resize(){
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    cols = Math.floor(canvas.width / fontSize);
-    drops = Array.from({length: cols}, () => Math.random() * -canvas.height / fontSize);
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-
-  function draw(){
-    ctx.fillStyle = 'rgba(9,9,9,0.08)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = fontSize + 'px monospace';
-
-    for(let i = 0; i < cols; i++){
-      const x = i * fontSize;
-      const y = drops[i] * fontSize;
-      const char = chars[Math.floor(Math.random() * chars.length)];
-
-      const dist = Math.hypot(x - mouseX, y - mouseY);
-      const near = dist < 140;
-      ctx.fillStyle = near ? matNear : matMain;
-      ctx.shadowColor = near ? '#ffffff' : matMain;
-      ctx.shadowBlur = near ? 12 : 4;
-      ctx.fillText(char, x, y);
-      ctx.shadowBlur = 0;
-
-      if(y > canvas.height && Math.random() > 0.975) drops[i] = 0;
-      drops[i] += (near ? 1.6 : 1) * matSpeed;
-    }
-  }
-
-  if(!reduceMotion){
-    setInterval(draw, 45);
-  } else {
-    ctx.fillStyle = '#080B14';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
-})();
-
-// SOUND FX - synthesized via Web Audio API, no external audio files (avoids
-// any licensing issue with real game sound assets). Lazily creates/resumes
-// the AudioContext on first use, since browsers require a user gesture.
-const fxSound = (function(){
-  let actx;
-  function ctx(){
-    if(!actx){
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return null;
-      actx = new AC();
-    }
-    if(actx.state === 'suspended') { try { actx.resume(); } catch(e){} }
-    return actx;
-  }
-  function noiseBuffer(ac, duration){
-    const size = Math.max(1, Math.floor(ac.sampleRate * duration));
-    const buffer = ac.createBuffer(1, size, ac.sampleRate);
-    const data = buffer.getChannelData(0);
-    for(let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
-    return buffer;
-  }
-  function hackPulse(){
-    const ac = ctx(); if(!ac) return;
-    const now = ac.currentTime;
-    const osc = ac.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(1500, now);
-    osc.frequency.exponentialRampToValueAtTime(110, now + 0.35);
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.13, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
-    osc.connect(gain).connect(ac.destination);
-    osc.start(now); osc.stop(now + 0.42);
-
-    const noise = ac.createBufferSource();
-    noise.buffer = noiseBuffer(ac, 0.08);
-    const nf = ac.createBiquadFilter();
-    nf.type = 'highpass'; nf.frequency.setValueAtTime(2200, now);
-    const ng = ac.createGain();
-    ng.gain.setValueAtTime(0.12, now);
-    ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-    noise.connect(nf).connect(ng).connect(ac.destination);
-    noise.start(now);
-  }
-  function shieldUp(){
-    const ac = ctx(); if(!ac) return;
-    const now = ac.currentTime;
-    [440, 660].forEach((freq, i) => {
-      const osc = ac.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + i * 0.09);
-      const gain = ac.createGain();
-      gain.gain.setValueAtTime(0.0001, now + i * 0.09);
-      gain.gain.linearRampToValueAtTime(0.13, now + i * 0.09 + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.5);
-      osc.connect(gain).connect(ac.destination);
-      osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.55);
-    });
-  }
-  function glitch(){
-    const ac = ctx(); if(!ac) return;
-    const now = ac.currentTime;
-    const total = 2.0;
-
-    // 1) Rising sweep - the signal being "seized" by something not of this world.
-    const rise = ac.createOscillator();
-    rise.type = 'sawtooth';
-    rise.frequency.setValueAtTime(50, now);
-    rise.frequency.exponentialRampToValueAtTime(2200, now + 0.35);
-    const riseGain = ac.createGain();
-    riseGain.gain.setValueAtTime(0.0001, now);
-    riseGain.gain.exponentialRampToValueAtTime(0.1, now + 0.3);
-    riseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-    rise.connect(riseGain).connect(ac.destination);
-    rise.start(now); rise.stop(now + 0.5);
-
-    // 2) FM-warped carrier - the core "alien transmission" texture. The modulator
-    // speeds up over time, turning a calm tone into an unstable, otherworldly warble.
-    const carrier = ac.createOscillator();
-    carrier.type = 'sine';
-    carrier.frequency.setValueAtTime(560, now + 0.05);
-    const carrierGain = ac.createGain();
-    carrierGain.gain.setValueAtTime(0.0001, now);
-    carrierGain.gain.linearRampToValueAtTime(0.11, now + 0.2);
-    carrierGain.gain.setValueAtTime(0.11, now + total - 0.5);
-    carrierGain.gain.exponentialRampToValueAtTime(0.0001, now + total - 0.05);
-    const fm = ac.createOscillator();
-    fm.type = 'sine';
-    fm.frequency.setValueAtTime(6, now);
-    fm.frequency.exponentialRampToValueAtTime(120, now + total - 0.2);
-    const fmDepth = ac.createGain();
-    fmDepth.gain.setValueAtTime(180, now);
-    fmDepth.gain.linearRampToValueAtTime(950, now + total - 0.2);
-    fm.connect(fmDepth);
-    fmDepth.connect(carrier.frequency);
-    carrier.connect(carrierGain).connect(ac.destination);
-    fm.start(now); carrier.start(now);
-    fm.stop(now + total); carrier.stop(now + total);
-
-    // 3) Detuned drone underneath - a dissonant interval for unease, not resolving.
-    [523, 557].forEach((freq, i) => {
-      const d = ac.createOscillator();
-      d.type = 'triangle';
-      d.frequency.setValueAtTime(freq, now + 0.1);
-      const dGain = ac.createGain();
-      dGain.gain.setValueAtTime(0.0001, now);
-      dGain.gain.linearRampToValueAtTime(0.045, now + 0.3);
-      dGain.gain.setValueAtTime(0.045, now + total - 0.5);
-      dGain.gain.exponentialRampToValueAtTime(0.0001, now + total - 0.1);
-      d.connect(dGain).connect(ac.destination);
-      d.start(now + 0.1); d.stop(now + total);
-    });
-
-    // 4) Scattered digital stutters - erratic bursts across an extreme, unnatural range.
-    let t = now + 0.1;
-    while(t < now + total - 0.25){
-      const dur = 0.02 + Math.random() * 0.06;
-      const osc = ac.createOscillator();
-      osc.type = Math.random() > 0.5 ? 'square' : 'sawtooth';
-      const low = Math.random() > 0.6;
-      osc.frequency.setValueAtTime(low ? 30 + Math.random() * 90 : 1800 + Math.random() * 2400, t);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.09, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(g).connect(ac.destination);
-      osc.start(t); osc.stop(t + dur);
-      t += dur * (0.5 + Math.random() * 1.4);
-    }
-
-    // 5) Static bursts - noise texture bleeding through, like a jammed feed.
-    for(let i = 0; i < 4; i++){
-      const st = now + 0.2 + Math.random() * (total - 0.6);
-      const noise = ac.createBufferSource();
-      noise.buffer = noiseBuffer(ac, 0.12);
-      const noiseFilter = ac.createBiquadFilter();
-      noiseFilter.type = 'bandpass';
-      noiseFilter.frequency.setValueAtTime(1500 + Math.random() * 2000, st);
-      const noiseGain = ac.createGain();
-      noiseGain.gain.setValueAtTime(0.1, st);
-      noiseGain.gain.exponentialRampToValueAtTime(0.0001, st + 0.12);
-      noise.connect(noiseFilter).connect(noiseGain).connect(ac.destination);
-      noise.start(st);
-    }
-
-    // 6) Power-down sweep - the "signal lost" finality at the very end.
-    const down = ac.createOscillator();
-    down.type = 'triangle';
-    down.frequency.setValueAtTime(500, now + total - 0.4);
-    down.frequency.exponentialRampToValueAtTime(18, now + total);
-    const downGain = ac.createGain();
-    downGain.gain.setValueAtTime(0.13, now + total - 0.4);
-    downGain.gain.exponentialRampToValueAtTime(0.0001, now + total);
-    down.connect(downGain).connect(ac.destination);
-    down.start(now + total - 0.4); down.stop(now + total + 0.05);
-  }
-  return { hackPulse, shieldUp, glitch };
-})();
-
-// MODE TOGGLE - Invadir / Defender re-theme the whole portfolio live
-(function(){
-  const btnInvade = document.getElementById('nav-invade');
-  const btnDefend = document.getElementById('nav-defend');
-  const pill = document.querySelector('.nav-pill');
-  const glitchOverlay = document.getElementById('glitch-overlay');
-  const glitchText = glitchOverlay ? glitchOverlay.querySelector('.glitch-text') : null;
-  const shieldOverlay = document.getElementById('shield-overlay');
-  if(!btnInvade || !btnDefend) return;
-
-  let mode = 'default';
-
-  function playGlitchVisual(text){
-    if(!glitchOverlay) return;
-    if(glitchText) glitchText.textContent = text;
-    glitchOverlay.classList.remove('active');
-    document.body.classList.remove('glitch-active');
-    void glitchOverlay.offsetWidth;
-    glitchOverlay.classList.add('active');
-    document.body.classList.add('glitch-active');
-    setTimeout(() => {
-      glitchOverlay.classList.remove('active');
-      document.body.classList.remove('glitch-active');
-      if(glitchText) glitchText.textContent = 'SIGNAL LOST';
-    }, 1800);
-  }
-
-  function playShieldVisual(){
-    if(!shieldOverlay) return;
-    shieldOverlay.classList.remove('active');
-    void shieldOverlay.offsetWidth;
-    shieldOverlay.classList.add('active');
-    setTimeout(() => shieldOverlay.classList.remove('active'), 1800);
-  }
-
-  function applyMode(next){
-    document.body.classList.remove('mode-invade', 'mode-defend');
-    btnInvade.classList.remove('active'); btnInvade.setAttribute('aria-pressed', 'false');
-    btnDefend.classList.remove('active'); btnDefend.setAttribute('aria-pressed', 'false');
-
-    if(next === 'invade'){
-      document.body.classList.add('mode-invade');
-      btnInvade.classList.add('active'); btnInvade.setAttribute('aria-pressed', 'true');
-      if(pill) pill.textContent = 'Modo: Invasão ativa';
-    } else if(next === 'defend'){
-      document.body.classList.add('mode-defend');
-      btnDefend.classList.add('active'); btnDefend.setAttribute('aria-pressed', 'true');
-      if(pill) pill.textContent = 'Modo: Defesa ativa';
-    } else if(pill){
-      pill.textContent = 'Aberto a projetos de segurança';
-    }
-
-    if(typeof window.__setMatrixTheme === 'function') window.__setMatrixTheme(next);
-    mode = next;
-  }
-
-  btnInvade.addEventListener('click', () => {
-    if(mode === 'invade'){
-      applyMode('default');
-    } else {
-      fxSound.hackPulse();
-      playGlitchVisual('ACESSO CONCEDIDO');
-      applyMode('invade');
-    }
-  });
-
-  btnDefend.addEventListener('click', () => {
-    if(mode === 'defend'){
-      applyMode('default');
-    } else {
-      fxSound.shieldUp();
-      playShieldVisual();
-      applyMode('defend');
-    }
-  });
-})();
-
-// GLITCH SIGNAL - alien-interference effect on logo click
-(function(){
-  const logo = document.getElementById('nav-logo');
-  const overlay = document.getElementById('glitch-overlay');
-  if(!logo || !overlay) return;
-  function trigger(){
-    fxSound.glitch();
-    overlay.classList.remove('active');
-    document.body.classList.remove('glitch-active');
-    void overlay.offsetWidth;
-    overlay.classList.add('active');
-    document.body.classList.add('glitch-active');
-    setTimeout(() => {
-      overlay.classList.remove('active');
-      document.body.classList.remove('glitch-active');
-    }, 1800);
-  }
-  logo.addEventListener('click', trigger);
-  logo.addEventListener('keydown', e => {
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); trigger(); }
-  });
-})();
-
-// cursor - AWP scope crosshair
-const crosshair=document.getElementById('crosshair');
-document.addEventListener('mousemove',e=>{
-  crosshair.style.left=e.clientX+'px';
-  crosshair.style.top=e.clientY+'px';
-});
-document.querySelectorAll('a,button,.xp-card,.sk-card,.edu-card,.cert-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{crosshair.classList.add('locked');});
-  el.addEventListener('mouseleave',()=>{crosshair.classList.remove('locked');});
-});
-
-// HERO NAME - exact-fit sizing to match hero-tag/container width (measured, not guessed)
-(function(){
-  const nameEl = document.querySelector('.hero-name');
-  const tagEl = document.querySelector('.hero-tag');
-  if(!nameEl || !tagEl) return;
-
-  function fitName(){
-    if(window.innerWidth <= 768){ nameEl.style.fontSize = ''; return; }
-    const REF = 100;
-    nameEl.style.fontSize = REF + 'px';
-    const natural = nameEl.scrollWidth;
-    const target = tagEl.getBoundingClientRect().width;
-    if(!natural || !target) return;
-    let size = (target / natural) * REF;
-    size = Math.max(24, Math.min(160, size));
-    nameEl.style.fontSize = size + 'px';
-  }
-  fitName();
-  window.addEventListener('resize', fitName);
-  if(document.fonts && document.fonts.ready){
-    document.fonts.ready.then(fitName);
-  }
-})();
-
-// RED TEAM / BLUE TEAM LIVE PANELS - simulated recon-to-domain-admin op with SOC detection (illustrative only, no real target)
-(function(){
-  const panelsWrap = document.getElementById('rt-panels');
-  const panel = document.getElementById('rt-panel');
-  const logEl = document.getElementById('rt-log');
-  const badge = document.getElementById('rt-badge');
-  const minBtn = document.getElementById('rt-min');
-  const restartBtn = document.getElementById('rt-restart');
-  const btPanel = document.getElementById('bt-panel');
-  const btLogEl = document.getElementById('bt-log');
-  const btBadge = document.getElementById('bt-badge');
-  const btMinBtn = document.getElementById('bt-min');
-  if(!panelsWrap || !panel || !logEl || !badge) return;
-
-  function positionPanels(){
-    if(window.innerWidth < 1400) { panelsWrap.style.top = ''; return; }
-    const heroInner = document.querySelector('.hero-inner');
-    const nameEl = document.querySelector('.hero-name');
-    if(!heroInner || !nameEl) return;
-    const innerRect = heroInner.getBoundingClientRect();
-    const nameRect = nameEl.getBoundingClientRect();
-    panelsWrap.style.top = Math.round(nameRect.bottom - innerRect.top + 28) + 'px';
-  }
-  positionPanels();
-  window.addEventListener('resize', positionPanels);
-  if(document.fonts && document.fonts.ready){
-    document.fonts.ready.then(positionPanels);
-  }
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const SCRIPT = [
-    { t:'info', badge:'RECON',        d:120,  m:'$ nmap -sS -p- -T4 10.10.14.22' },
-    { t:'muted',                       d:260,  m:'Starting Nmap 7.94 ( https://nmap.org )' },
-    { t:'ok',                          d:220,  m:'22/tcp   open  ssh' },
-    { t:'ok',                          d:160,  m:'80/tcp   open  http' },
-    { t:'ok',                          d:160,  m:'445/tcp  open  microsoft-ds' },
-    { t:'ok',                          d:160,  m:'3389/tcp open  ms-wbt-server' },
-    { t:'win',  badge:'ALVO IDENTIFICADO', d:420, m:'[+] Target: DC01.CORP.LOCAL (10.10.14.22)' },
-    { t:'info', badge:'ENUMERANDO',    d:320,  m:'$ enum4linux -a 10.10.14.22' },
-    { t:'ok',                          d:260,  m:'[+] Domain: CORP.LOCAL' },
-    { t:'ok',                          d:200,  m:'[+] Users enumerated: 47' },
-    { t:'info',                        d:280,  m:'$ gobuster dir -u http://10.10.14.22 -w common.txt' },
-    { t:'ok',                          d:200,  m:'[+] /admin        (Status: 200)' },
-    { t:'ok',                          d:200,  m:'[+] /upload.php   (Status: 200)' },
-    { t:'warn', badge:'EXPLORANDO',    d:420,  m:'$ crafting payload... [REDACTED]' },
-    { t:'muted',                       d:320,  m:'████████████████████░░░░  82%' },
-    { t:'info',                        d:280,  m:'[*] Uploading payload via /upload.php' },
-    { t:'ok',                          d:300,  m:'[+] Payload executed on target' },
-    { t:'crit', badge:'SHELL OBTIDA',  d:460,  m:'[+] Reverse shell received, port 4444' },
-    { t:'info',                        d:220,  m:'meterpreter > getuid' },
-    { t:'ok',                          d:260,  m:'[+] Server username: svc_web@DC01' },
-    { t:'info', badge:'ESCALANDO',     d:340,  m:'$ Invoke-Kerberoast -OutputFormat hashcat' },
-    { t:'muted',                       d:280,  m:'[*] Cracking TGS hash... [REDACTED]' },
-    { t:'ok',                          d:320,  m:'[+] Cracked: svc_backup:********' },
-    { t:'info',                        d:260,  m:'[*] svc_backup has DCSync rights' },
-    { t:'info',                        d:220,  m:'mimikatz # lsadump::dcsync /user:Administrator' },
-    { t:'win',  badge:'DOMAIN ADMIN',  d:600,  m:'[+] DOMAIN ADMIN ACHIEVED: CORP\\\\Administrator' },
-    { t:'win',                         d:0,    m:'[+] Session: ACTIVE | Access: FULL' },
-  ];
-
-  let timer = null;
-  let running = false;
-
-  function setBadge(text, cls){
-    badge.textContent = text;
-    badge.className = 'rt-badge' + (cls ? ' ' + cls : '');
-  }
-  function badgeClassFor(type){
-    if(type === 'crit') return 'crit';
-    if(type === 'warn') return 'warn';
-    if(type === 'win') return 'win';
-    return '';
-  }
-  function addLine(entry){
-    const div = document.createElement('div');
-    div.className = 'rt-line ' + entry.t;
-    div.textContent = entry.m;
-    logEl.appendChild(div);
-    logEl.scrollTop = logEl.scrollHeight;
-  }
-
-  function runStep(i){
-    if(!running) return;
-    if(i >= SCRIPT.length){
-      const cur = document.createElement('span');
-      cur.className = 'rt-cursor';
-      logEl.lastChild && logEl.lastChild.appendChild(cur);
-      timer = setTimeout(() => {
-        logEl.innerHTML = '';
-        setBadge('INICIANDO', '');
-        runStep(0);
-        startBlueTeam();
-      }, 5500);
-      return;
-    }
-    const entry = SCRIPT[i];
-    addLine(entry);
-    if(entry.badge) setBadge(entry.badge, badgeClassFor(entry.t));
-    const delay = reduceMotion ? 40 : entry.d;
-    timer = setTimeout(() => runStep(i + 1), delay);
-  }
-
-  // BLUE TEAM - SOC detection log, reacts to the red-team timeline above
-  const BLUE_SCRIPT = [
-    { at:1600, t:'det',  badge:'MONITORANDO', m:'[Wazuh] New asset discovered on VLAN10 (10.10.14.22)' },
-    { at:2900, t:'warn', badge:'ALERTA',       m:'[Suricata] Directory brute-force pattern detected' },
-    { at:3900, t:'warn',                       m:'[EDR] Suspicious file upload flagged (upload.php)' },
-    { at:4850, t:'crit', badge:'INCIDENTE',    m:'[EDR] Reverse shell behavior detected, PID 4821' },
-    { at:5700, t:'warn',                       m:'[SIEM] Abnormal TGS request spike (Kerberoasting)' },
-    { at:7300, t:'crit', badge:'CRÍTICO',      m:'[SOC] DCSync activity detected: Incident #4471 opened' },
-    { at:7700, t:'win',                        m:'[IR] Escalated to on-call: CORP\\\\Administrator compromised' },
-  ];
-  let btTimers = [];
-
-  function btSetBadge(text, cls){
-    if(!btBadge) return;
-    btBadge.textContent = text;
-    btBadge.className = 'rt-badge bt-badge' + (cls ? ' ' + cls : '');
-  }
-  function btAddLine(entry){
-    if(!btLogEl) return;
-    const div = document.createElement('div');
-    div.className = 'rt-line ' + entry.t;
-    div.textContent = entry.m;
-    btLogEl.appendChild(div);
-    btLogEl.scrollTop = btLogEl.scrollHeight;
-  }
-  function stopBlueTeam(){
-    btTimers.forEach(clearTimeout);
-    btTimers = [];
-  }
-  function startBlueTeam(){
-    if(!btLogEl) return;
-    stopBlueTeam();
-    btLogEl.innerHTML = '';
-    btSetBadge('MONITORANDO', '');
-    BLUE_SCRIPT.forEach(entry => {
-      const t = setTimeout(() => {
-        btAddLine(entry);
-        if(entry.badge) btSetBadge(entry.badge, badgeClassFor(entry.t));
-      }, reduceMotion ? 0 : entry.at);
-      btTimers.push(t);
-    });
-  }
-
-  function start(){
-    running = true;
-    clearTimeout(timer);
-    logEl.innerHTML = '';
-    setBadge('INICIANDO', '');
-    runStep(0);
-    startBlueTeam();
-  }
-
-  minBtn.addEventListener('click', () => panel.classList.toggle('minimized'));
-  restartBtn.addEventListener('click', start);
-  if(btMinBtn && btPanel){
-    btMinBtn.addEventListener('click', () => btPanel.classList.toggle('minimized'));
-  }
-
-  const startBtn = document.getElementById('rt-start-btn');
-  if(startBtn){
-    startBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      start();
-    });
-  }
-})();
-
-// HERO + all scroll-triggered decorative animations - guarded, since none of this
-// may exist if the GSAP CDN failed to load on this machine/network.
-if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-try {
-const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-heroTl
-  .from('.hero-tag',   { opacity:0, y:30, duration:.7 })
-  .from('.hero-name',  { opacity:0, y:50, duration:.8, skewY:2 }, '-=.3')
-  .from('.hero-sub',   { opacity:0, y:20, duration:.6 }, '-=.4')
-  .from('.hero-desc',  { opacity:0, y:20, duration:.6 }, '-=.4')
-  .from('.hero-btns',  { opacity:0, y:20, duration:.6 }, '-=.3')
-  .from('.hb-item',    { opacity:0, y:15, duration:.5, stagger:.12 }, '-=.3')
-  .from('.hero-grid',  { opacity:0, duration:1.2 }, 0)
-  .from('.hero-glow',  { opacity:0, scale:.6, duration:1.5, ease:'power2.out' }, 0);
-
-gsap.from('nav', { opacity:0, y:-30, duration:.8, ease:'power3.out', delay:.2 });
-
-gsap.utils.toArray('.s-label').forEach(el => {
-  gsap.from(el, { scrollTrigger:{ trigger:el, start:'top 88%' }, opacity:0, x:-30, duration:.6, ease:'power3.out' });
-});
-gsap.utils.toArray('.s-title').forEach(el => {
-  gsap.from(el, { scrollTrigger:{ trigger:el, start:'top 85%' }, opacity:0, y:40, duration:.7, skewY:1.5, ease:'power3.out' });
-});
-
-gsap.from('.sobre-text p', { scrollTrigger:{ trigger:'.sobre-wrap', start:'top 80%' }, opacity:0, y:25, duration:.6, stagger:.15, ease:'power3.out' });
-gsap.from('.attr-row', { scrollTrigger:{ trigger:'.attr-list', start:'top 82%' }, opacity:0, x:20, duration:.5, stagger:.1, ease:'power3.out' });
-
-gsap.utils.toArray('.xp-card').forEach((card, i) => {
-  gsap.fromTo(card,
-    { opacity:0, y:40, x: i%2===0 ? -20 : 20 },
-    { scrollTrigger:{ trigger:card, start:'top 85%' }, opacity:1, y:0, x:0, duration:.7, ease:'power3.out',
-      onComplete: () => card.classList.add('visible') }
-  );
-});
-
-gsap.utils.toArray('.sk-card').forEach((card, i) => {
-  gsap.fromTo(card,
-    { opacity:0, y:30, scale:.95 },
-    { scrollTrigger:{ trigger:card, start:'top 88%' }, opacity:1, y:0, scale:1, duration:.55, delay: i * .04, ease:'back.out(1.4)',
-      onComplete: () => { card.classList.add('visible'); const f = card.querySelector('.sk-fill'); if(f) f.style.width = f.dataset.w + '%'; } }
-  );
-});
-
-gsap.utils.toArray('.edu-card').forEach((card, i) => {
-  gsap.fromTo(card,
-    { opacity:0, y:30, rotationX:8 },
-    { scrollTrigger:{ trigger:card, start:'top 88%' }, opacity:1, y:0, rotationX:0, duration:.65, delay: i * .1, ease:'power3.out',
-      onComplete: () => card.classList.add('visible') }
-  );
-});
-
-gsap.utils.toArray('.cert-card').forEach((card, i) => {
-  gsap.fromTo(card,
-    { opacity:0, x:-30 },
-    { scrollTrigger:{ trigger:card, start:'top 90%' }, opacity:1, x:0, duration:.55, delay: i * .07, ease:'power3.out',
-      onComplete: () => card.classList.add('visible') }
-  );
-});
-
-gsap.set('.ct-box p', { opacity:1 });
-gsap.set('.ct-row', { opacity:1 });
-gsap.from('.ct-box p', { scrollTrigger:{ trigger:'.ct-box', start:'top 95%', toggleActions:'play none none none' }, opacity:0, y:20, duration:.6, ease:'power3.out' });
-gsap.from('.ct-row', { scrollTrigger:{ trigger:'.ct-rows', start:'top 95%', toggleActions:'play none none none' }, opacity:0, x:-20, duration:.5, stagger:.1, ease:'power3.out' });
-
-document.querySelectorAll('.hb-n').forEach(el => {
-  const raw = el.textContent.trim();
-  const num = parseFloat(raw);
-  const suffix = raw.replace(/[0-9.]/g, '');
-  if(!isNaN(num)){
-    const obj = { val: 0 };
-    gsap.to(obj, { val: num, duration: 1.8, ease: 'power2.out', delay: .8,
-      onUpdate: function(){ el.textContent = Math.round(obj.val) + suffix; } });
-  }
-});
-
-gsap.to('.hero-glow', { scrollTrigger:{ trigger:'#hero', start:'top top', end:'bottom top', scrub:1.5 }, y: -120, scale: 1.15, opacity:.4 });
-
-} catch(e) {}
-} // end GSAP-guarded block
-
-// NO-GSAP FALLBACK - runs only if GSAP never loaded, so the page is never stuck
-// with hidden content or empty (0%) skill bars on a machine that blocks the CDN.
-if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-  document.querySelectorAll(
-    '.hero-tag,.hero-name,.hero-sub,.hero-desc,.hero-btns,.hb-item,nav,' +
-    '.s-label,.s-title,.sobre-text p,.attr-row,.xp-card,.sk-card,.edu-card,.cert-card,' +
-    '.ct-box p,.ct-row,.reveal'
-  ).forEach(el => {
-    el.style.opacity = 1;
-    el.style.transform = 'none';
-    el.classList.add('visible');
-  });
-  document.querySelectorAll('.sk-fill').forEach(f => { f.style.width = (f.dataset.w || 0) + '%'; });
-}
-
-// Reveal fallback for elements using the .reveal class (independent of GSAP either way).
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach((e)=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
-},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-// KALI TOOLBAR - read-only profile console and a distraction-free reading mode.
-(function(){
-  const consoleButton = document.getElementById('kali-console-btn');
-  const consolePanel = document.getElementById('kali-console');
-  const closeButton = document.getElementById('kali-console-close');
-  const focusButton = document.getElementById('focus-mode-btn');
-  if(consoleButton && consolePanel && closeButton){
-    const closeConsole = () => {
-      consolePanel.classList.remove('open');
-      consolePanel.setAttribute('aria-hidden','true');
-      consoleButton.setAttribute('aria-expanded','false');
-      consoleButton.focus();
-    };
-    consoleButton.addEventListener('click', () => {
-      consolePanel.classList.add('open');
-      consolePanel.setAttribute('aria-hidden','false');
-      consoleButton.setAttribute('aria-expanded','true');
-      closeButton.focus();
-    });
-    closeButton.addEventListener('click', closeConsole);
-    consolePanel.addEventListener('click', e => { if(e.target === consolePanel) closeConsole(); });
-    document.addEventListener('keydown', e => { if(e.key === 'Escape' && consolePanel.classList.contains('open')) closeConsole(); });
-  }
-  if(focusButton){
-    focusButton.addEventListener('click', () => {
-      const enabled = document.body.classList.toggle('focus-mode');
-      focusButton.classList.toggle('active', enabled);
-      focusButton.setAttribute('aria-pressed', String(enabled));
-      focusButton.title = enabled ? 'Desativar modo foco' : 'Ativar modo foco';
-    });
-  }
-})();
-</script>
-
+  </section>
+</main>
 </body>
 </html>

@@ -1,0 +1,138 @@
+/* As cores seguem os cabos do mapa: vermelho = internet, amarelo = VPN,
+   verde = monitoramento, azul = rede local. */
+@font-face {
+  font-family: Archivo;
+  src: url(assets/archivo.woff2) format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+:root {
+  --paper: #e4ebf2;
+  --white: #fbfdff;
+  --ink: #14263d;
+  --soft: #46586d;
+  --line: #b7c5d4;
+  --wan: #d13a2f;
+  --vpn: #f5b81c;
+  --mon: #14875c;
+  --lan: #1b5fd9;
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 Archivo, system-ui, sans-serif; }
+
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { max-width: 62ch; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--lan); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: .6rem 1rem; background: var(--white); }
+.skip:focus { top: 1rem; }
+
+/* Topo */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.25rem; }
+.top a { display: inline-block; padding-block: .4rem; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.brand { font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+
+/* Abertura */
+.hero { display: grid; grid-template-columns: 5fr 6fr; gap: 3rem 4rem; align-items: center; padding-block: 3rem 5rem; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: .98; }
+.lead { margin-block: 1.75rem 1rem; font-size: 1.25rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+.button { padding: .8rem 1.25rem; border-radius: 6px; background: var(--ink); color: var(--white); font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--lan); }
+
+/* Mapa de rede */
+.lab { overflow: hidden; border-radius: 14px; background: var(--white); }
+.map { position: relative; height: 21rem; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map path { fill: none; stroke: var(--c); stroke-width: 6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wan { --c: var(--wan); }
+.vpn { --c: var(--vpn); }
+.mon { --c: var(--mon); }
+.lan { --c: var(--lan); }
+.fw  { --c: var(--ink); }
+
+.node {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 28%; min-height: 3.25rem; padding: .3rem;
+  border: 2px solid var(--ink); border-bottom: 7px solid var(--c); border-radius: 6px;
+  background: var(--white); color: var(--ink); font: 600 .95rem/1.15 Archivo, system-ui, sans-serif; cursor: pointer;
+}
+.node:hover { background: var(--paper); }
+.node[aria-pressed=true] { background: var(--ink); color: var(--white); }
+.node.wan { --x: 17%; --y: 14%; }
+.node.vpn { --x: 83%; --y: 14%; }
+.node.mon { --x: 17%; --y: 50%; }
+.node.fw  { --x: 50%; --y: 50%; min-height: 4.5rem; font-size: 1.1rem; font-weight: 800; }
+.node.pc  { --x: 17%; --y: 86%; }
+.node.sw  { --x: 50%; --y: 86%; }
+.node.pr  { --x: 83%; --y: 86%; }
+
+.detail { padding: 1.5rem; border-top: 1px solid var(--line); }
+.panels, .source { min-height: 6rem; }
+.panels article + article { margin-top: 1.25rem; }
+.js .panels article { margin: 0; }
+.detail h2 { margin-bottom: .5rem; font-size: 1.35rem; }
+.source { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.55 ui-monospace, Consolas, Menlo, monospace; }
+.toggle { margin-top: 1rem; padding: .55rem .9rem; border: 2px solid var(--ink); border-radius: 6px; background: none; color: inherit; font: 600 .95rem Archivo, system-ui, sans-serif; cursor: pointer; }
+.toggle:hover { background: var(--paper); }
+.note { margin-top: 1rem; color: var(--soft); font-size: .875rem; }
+
+/* Seções */
+section { scroll-margin-top: 1rem; }
+.band { background: var(--white); }
+.band > .wrap, #projetos, #estudos { padding-block: 5rem; }
+#estudos { padding-top: 0; }
+.when { color: var(--soft); }
+
+.job { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem 4rem; margin-top: 2.5rem; }
+.job + .job { padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.job h3 { margin-bottom: .5rem; }
+.duties { display: grid; gap: 1.5rem; }
+.duties div { padding-left: 1.25rem; border-left: 6px solid var(--lan); }
+dt { font-weight: 700; }
+dd { max-width: 62ch; }
+
+.projects { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem 4rem; margin-top: 2.5rem; }
+.projects h3 { margin-bottom: .75rem; font-size: 1.5rem; }
+.projects ul { margin-block: 1rem; padding-left: 1.2rem; list-style: square; }
+
+.degree { margin-block: 2rem 3rem; }
+.degree h3 { margin-bottom: .5rem; font-size: 1.5rem; }
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.courses li { padding-block: .7rem; border-bottom: 1px solid var(--line); }
+.courses b { font-weight: 600; }
+.courses span { display: block; color: var(--soft); }
+
+.contact { padding-block: 4.5rem; background: var(--ink); color: var(--white); }
+.contact :focus-visible { outline-color: var(--vpn); }
+.contact h2 { max-width: 18ch; }
+.contact ul { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-block: 2rem; font-size: 1.15rem; }
+.contact a { display: inline-block; padding-block: .4rem; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .hero, .job, .projects, .courses { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 1.5rem 3.5rem; }
+  .band > .wrap, #projetos, #estudos { padding-block: 3.5rem; }
+  #estudos { padding-top: 0; }
+}
+@media (max-width: 480px) {
+  .map { height: 18rem; }
+  .node { width: 30%; font-size: .82rem; }
+  .node.fw { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
