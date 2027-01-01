@@ -225,7 +225,7 @@ function montaCena(){
   T($('tabua'),[{transform:'none',opacity:1},{transform:'scale(.8)',opacity:0}],605,650);
   for(const el of todos('.brasa,.chamas'))T(el,[{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.8},{opacity:0}],605,810);
   T($('caixa'),[{transform:'translateY(700px)',opacity:0},{opacity:1,offset:.1},{transform:'none',opacity:1}],800,865,'ease-out');
-  T($('dentro'),[{transform:'scaleY(.3)'},{transform:'scaleY(0)'}],880,905);
+  T($('dentro'),[{transform:'scaleY(.13)'},{transform:'scaleY(0)'}],880,905);
   T($('tampa'),[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],905,940,'ease-out');
   T($('etiqueta'),[{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],942,968,'ease-out');
   $('et1').textContent=est.e===est.d?'Inteira':'½ '+SAB[est.e].nome;$('et2').textContent=est.e===est.d?SAB[est.e].nome:'½ '+SAB[est.d].nome;
