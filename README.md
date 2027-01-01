@@ -13,7 +13,9 @@ index.html    conteúdo
 style.css     aparência
 script.js     interação da rede e controle das animações
 terminal.js   terminal simulado da seção de cibersegurança
-effects.js    efeitos da tela, ataque simulado e radar do scan
+hosts.js      endereços fictícios usados pelo terminal e pelo mapa
+world.js      mapa-múndi que mostra o que o terminal encontra
+effects.js    efeitos da tela, ataque simulado e cópia do e-mail
 assets/       fonte, ícone e imagens
 dona-metade/  site de demonstração de uma pizzaria fictícia
 ```
@@ -38,6 +40,7 @@ Quem pede menos movimento no sistema vê tudo parado. A cena da abertura tem bot
 - O terminal é uma simulação: não faz scan nem acessa a rede, e tudo o que é digitado aparece como texto puro.
 - O site não usa cookies nem rastreadores.
 - A rede da abertura é ilustrativa. Não publique endereços, nomes de equipamentos ou regras reais do trabalho.
+- Os endereços em `hosts.js` ficam nas redes reservadas para documentação (RFC 5737). Não use IPs reais ali.
 - Antes de publicar, revise as mudanças e confira se não há senha, chave ou dado de terceiros.
 
 ## Dona Metade
@@ -47,3 +50,5 @@ Demonstração em https://pedrosilvamalheiros.github.io/Portfolio/dona-metade/. 
 ## Créditos
 
 Fonte [Archivo](https://github.com/Omnibus-Type/Archivo), licença SIL Open Font License (`assets/archivo-OFL.txt`). Rubik e Shrikhand, na mesma licença (`dona-metade/OFL.txt`).
+
+O contorno do mapa-múndi vem do Natural Earth, de domínio público.

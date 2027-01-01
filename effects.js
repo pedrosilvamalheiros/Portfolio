@@ -121,11 +121,21 @@ function burst(x, y) {
 async function packet(i) {
   await new Promise((go) => setTimeout(go, i * 110 + Math.random() * 90));
   const drift = (Math.random() - 0.5) * 46;
-  const dot = shape("circle", { cx: FROM[0], cy: FROM[1], r: 4 + Math.random() * 2.5 });
   const [x, y] = [TO[0] - FROM[0], TO[1] - FROM[1] + drift];
-  await dot.animate([{ transform: "none" }, { transform: `translate(${x}px, ${y}px)` }], { duration: 650 + Math.random() * 350, easing: "ease-in" }).finished;
+  const time = { duration: 650 + Math.random() * 350, easing: "ease-in" };
+  const size = Math.hypot(x, y);
+  // O rastro encolhe na saída e estica com a velocidade.
+  const tail = shape("path", { class: "tail", d: `M0 0h-${30 + Math.random() * 25}` });
+  const turn = Math.atan2(y, x);
+  tail.animate([0, 1].map((k) => ({ transform: `translate(${FROM[0] + x * k}px, ${FROM[1] + y * k}px) rotate(${turn}rad) scaleX(${k + 0.1})` })), time);
+  const dot = shape("circle", { cx: FROM[0], cy: FROM[1], r: Math.min(6.5, size / 30) - Math.random() * 2 });
+  await dot.animate([{ transform: "none" }, { transform: `translate(${x}px, ${y}px)` }], time).finished;
   dot.remove();
+  tail.remove();
   burst(FROM[0] + x, FROM[1] + y);
+  if (i % 3) return; // uma onda a cada três impactos basta e pesa menos
+  const wave = shape("circle", { class: "wave", cx: FROM[0] + x, cy: FROM[1] + y, r: 22 });
+  wave.animate([{ transform: "scale(.2)", opacity: 0.9 }, { transform: "scale(1)", opacity: 0 }], { duration: 420, easing: "ease-out" }).onfinish = () => wave.remove();
 }
 
 let calmDown = 0;
@@ -148,36 +158,6 @@ attack.addEventListener("click", async () => {
     attack.textContent = "Simular ataque";
     status.textContent = "";
   }, 5000);
-});
-
-/* Radar: mostra o que o nmap do terminal encontra */
-const term = $(".term");
-const radar = $(".radar");
-const found = $(".found");
-term.addEventListener("scan", () => {
-  radar.classList.add("scanning");
-  radar.querySelectorAll(".blip").forEach((b) => b.classList.remove("seen", "closed"));
-  found.replaceChildren();
-});
-term.addEventListener("end", () => radar.classList.remove("scanning"));
-term.addEventListener("host", ({ detail: { name, scanned, ports } }) => {
-  $(`[data-host="${name}"]`, radar).classList.add("seen", ...(scanned && !ports.length ? ["closed"] : []));
-  const item = document.createElement("div");
-  const title = document.createElement("strong");
-  title.textContent = name;
-  item.append(title);
-  if (ports.length) {
-    const list = document.createElement("div");
-    list.className = "ports";
-    ports.forEach((port, i) => {
-      const chip = document.createElement("span");
-      chip.textContent = port;
-      chip.style.setProperty("--i", i);
-      list.append(chip);
-    });
-    item.append("Portas abertas", list);
-  } else item.append(scanned ? "Nenhuma porta aberta encontrada" : "Responde na rede");
-  found.append(item);
 });
 
 /* Copiar o e-mail */
