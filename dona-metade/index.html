@@ -16,21 +16,26 @@
 </head>
 <body>
 <p class="demo">Site de demonstração, com pizzaria fictícia</p>
-<header>
+<header id="cabeca">
   <a class="logo" href="#topo">Dona Metade</a>
   <nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#entrega">Entrega</a><a href="#horarios">Horários</a></nav>
-  <button class="btn" type="button" data-abre>Pedido (<span id="n">0</span>)</button>
+  <button class="btn" type="button" data-abre>Pedido <span class="n">0</span></button>
 </header>
 
 <main id="topo">
 <div class="hero">
   <div class="txt">
-    <h1>Monte sua pizza meia a meia</h1>
+    <h1><span>Monte</span> <span>sua</span> <span>pizza</span> <span>meia</span> <span>a</span> <span>meia</span></h1>
     <p>Escolha os dois sabores, veja como ela fica e mande o pedido pelo WhatsApp. Forno a lenha, de terça a domingo, das 18h às 23h.</p>
   </div>
-  <div class="palco">
+  <div class="palco" id="palco">
+    <div class="sombra"></div>
     <svg id="P" class="pizza" viewBox="-200 -200 400 400" role="img"></svg>
-    <p class="dica"><span>Toque em uma metade para trocar o sabor</span></p>
+    <svg class="solto s1" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#i-man"/></svg>
+    <svg class="solto s2" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#i-tom"/></svg>
+    <svg class="solto s3" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#i-cog"/></svg>
+    <svg class="solto s4" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#i-azt"/></svg>
+    <div class="dica"><button class="btn" type="button" id="sorte">Me surpreenda</button><p>Gire a pizza ou toque em uma metade para trocar o sabor.</p></div>
   </div>
   <form class="montar" id="montar">
     <label class="campo">Metade esquerda<select id="e"></select></label>
@@ -49,17 +54,23 @@
 
 <section id="cardapio">
   <div class="abre"><h2>Dez sabores para combinar</h2><p>Os preços são da pizza grande. A média sai por R$ 12 a menos e a família, por R$ 16 a mais.</p></div>
+  <div class="filtros" role="group" aria-label="Filtrar sabores">
+    <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+    <button type="button" data-filtro="carne" aria-pressed="false">Com carne</button>
+    <button type="button" data-filtro="sem" aria-pressed="false">Sem carne</button>
+    <button type="button" data-filtro="doce" aria-pressed="false">Doces</button>
+  </div>
   <ul class="sabores">
-    <li data-id="cal" data-p="58"><h3>Calabresa</h3><b>R$ 58</b><div><p>Calabresa fatiada, cebola roxa e azeitona preta.</p></div></li>
-    <li data-id="mar" data-p="60"><h3>Margherita</h3><b>R$ 60</b><div><p>Muçarela, tomate em rodelas e manjericão fresco.</p></div></li>
-    <li data-id="por" data-p="64"><h3>Portuguesa</h3><b>R$ 64</b><div><p>Presunto, ovo cozido, cebola, pimentão e azeitona.</p></div></li>
-    <li data-id="fra" data-p="64"><h3>Frango com catupiry</h3><b>R$ 64</b><div><p>Frango desfiado e temperado, com catupiry por cima.</p></div></li>
-    <li data-id="qua" data-p="68"><h3>Quatro queijos</h3><b>R$ 68</b><div><p>Muçarela, catupiry, gorgonzola e parmesão.</p></div></li>
-    <li data-id="ruc" data-p="70"><h3>Rúcula com tomate seco</h3><b>R$ 70</b><div><p>Muçarela, tomate seco e rúcula posta depois do forno.</p></div></li>
-    <li data-id="cog" data-p="66"><h3>Cogumelos com alho</h3><b>R$ 66</b><div><p>Cogumelos salteados, alho dourado e salsinha.</p></div></li>
-    <li data-id="muc" data-p="54"><h3>Muçarela</h3><b>R$ 54</b><div><p>Muçarela, azeitona e orégano, a preferida das crianças.</p></div></li>
-    <li data-id="ban" data-p="50"><h3>Banana com canela</h3><b>R$ 50</b><div><p>Doce. Banana, açúcar e canela sobre muçarela.</p></div></li>
-    <li data-id="cho" data-p="58"><h3>Chocolate com morango</h3><b>R$ 58</b><div><p>Doce. Chocolate ao leite e morangos frescos.</p></div></li>
+    <li data-id="cal" data-tipo="carne" data-p="58"><h3>Calabresa</h3><b>R$ 58</b><div><p>Calabresa fatiada, cebola roxa e azeitona preta.</p></div></li>
+    <li data-id="mar" data-tipo="sem" data-p="60"><h3>Margherita</h3><b>R$ 60</b><div><p>Muçarela, tomate em rodelas e manjericão fresco.</p></div></li>
+    <li data-id="por" data-tipo="carne" data-p="64"><h3>Portuguesa</h3><b>R$ 64</b><div><p>Presunto, ovo cozido, cebola, pimentão e azeitona.</p></div></li>
+    <li data-id="fra" data-tipo="carne" data-p="64"><h3>Frango com catupiry</h3><b>R$ 64</b><div><p>Frango desfiado e temperado, com catupiry por cima.</p></div></li>
+    <li data-id="qua" data-tipo="sem" data-p="68"><h3>Quatro queijos</h3><b>R$ 68</b><div><p>Muçarela, catupiry, gorgonzola e parmesão.</p></div></li>
+    <li data-id="ruc" data-tipo="sem" data-p="70"><h3>Rúcula com tomate seco</h3><b>R$ 70</b><div><p>Muçarela, tomate seco e rúcula posta depois do forno.</p></div></li>
+    <li data-id="cog" data-tipo="sem" data-p="66"><h3>Cogumelos com alho</h3><b>R$ 66</b><div><p>Cogumelos salteados, alho dourado e salsinha.</p></div></li>
+    <li data-id="muc" data-tipo="sem" data-p="54"><h3>Muçarela</h3><b>R$ 54</b><div><p>Muçarela, azeitona e orégano, a preferida das crianças.</p></div></li>
+    <li data-id="ban" data-tipo="doce" data-p="50"><h3>Banana com canela</h3><b>R$ 50</b><div><p>Doce. Banana, açúcar e canela sobre muçarela.</p></div></li>
+    <li data-id="cho" data-tipo="doce" data-p="58"><h3>Chocolate com morango</h3><b>R$ 58</b><div><p>Doce. Chocolate ao leite e morangos frescos.</p></div></li>
   </ul>
   <div class="bebidas"><h3>Para beber</h3>
     <button type="button" data-bebida="Refrigerante 2 litros" data-p="14">Refrigerante 2 litros, R$ 14</button>
@@ -68,31 +79,68 @@
   </div>
 </section>
 
-<section class="forno" id="entrega">
-  <svg viewBox="0 0 600 440" role="img" aria-label="Forno a lenha aceso com uma pizza dentro">
-    <path d="M30 440V250C30 100 150 20 300 20s270 80 270 230v190z" fill="#c8513a"/>
-    <path d="M62 440V256C62 130 170 56 300 56s238 74 238 200v184z" fill="none" stroke="#a33a28" stroke-width="58" stroke-dasharray="42 6"/>
-    <path d="M104 440V262c0-104 88-164 196-164s196 60 196 164v178z" fill="#1c0508"/>
-    <path d="M130 372c0-150 70-230 170-230s170 80 170 230z" fill="#6d1610"/>
-    <path class="fogo" d="M176 352c-22-70 34-92 32-150 38 30 44 66 40 92 22-30 24-76 8-112 62 34 78 88 66 124 18-18 24-44 18-70 46 40 50 84 36 116z" fill="#f0641e"/>
-    <path class="fogo" d="M212 352c-12-44 22-62 24-96 24 24 26 48 22 66 18-20 22-46 16-70 38 30 46 68 34 100z" fill="#ffc93c"/>
-    <g stroke-linecap="round" stroke-width="24"><path d="M170 360l150-12" stroke="#7a4524"/><path d="M200 344l160 18" stroke="#5c3218"/></g>
-    <path d="M104 372h392v68H104z" fill="#8d6a5c"/>
-    <ellipse cx="372" cy="394" rx="104" ry="25" fill="#c97a32"/><ellipse cx="372" cy="390" rx="90" ry="19" fill="#ffd873"/>
-    <g fill="#b3261e"><ellipse cx="328" cy="388" rx="15" ry="5"/><ellipse cx="364" cy="380" rx="15" ry="5"/><ellipse cx="376" cy="398" rx="15" ry="5"/><ellipse cx="418" cy="388" rx="15" ry="5"/></g>
-  </svg>
+<section class="preparo" id="preparo">
+  <div class="fixo">
+    <div class="brasa"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="texto">
+      <h2>Veja a sua pizza ficar pronta</h2>
+      <ol id="passos">
+        <li><h3>A massa descansa 24 horas</h3><p>Depois é aberta na mão, para ficar leve e com a borda alta.</p></li>
+        <li><h3>O molho vai em espiral</h3><p>Do centro até a borda. Nas doces, o recheio entra no lugar do tomate.</p></li>
+        <li><h3>Cada sabor na sua metade</h3><p id="escolha">É a pizza que você montou lá em cima.</p></li>
+        <li><h3>Poucos minutos no forno a lenha</h3><p>O queijo derrete, a borda doura e a pizza sai na hora.</p></li>
+        <li><h3>A caixa fecha com ela quente</h3><p>Seus dois sabores vão anotados na tampa.</p></li>
+      </ol>
+      <div class="trilho"><i id="trilho"></i></div>
+    </div>
+    <svg id="cena" viewBox="-300 -300 600 600" aria-hidden="true">
+      <g id="tabua"><circle r="272" fill="#7b4526"/><circle r="262" fill="#9a5c33"/><g fill="none" stroke="#7b4526" stroke-width="3" opacity=".55"><path d="M-250-60Q0-96 250-60M-262 0Q0-34 262 0M-252 62Q0 30 252 62M-214 140Q0 110 214 140M-210-140Q0-172 210-140"/></g></g>
+      <g id="caixa"><path id="dentro" d="M-236-236h472v-440h-472z" fill="#c99a63"/><path d="M-240-240h480v480h-480z" fill="#a87842"/><path d="M-228-228h456v456h-456z" fill="#e3bb85"/></g>
+      <g id="assa"></g>
+      <g id="colher"><path d="M8-8L190-176" stroke="#c98d4e" stroke-width="15" stroke-linecap="round"/><ellipse rx="32" ry="25" transform="rotate(-42)" fill="#dba463"/><ellipse rx="22" ry="16" transform="rotate(-42)" fill="#8f1a10"/></g>
+      <g id="tampa"><path d="M-240-240H0v480h-240z" fill="#d1231b"/><path d="M0-240h240v480H0z" fill="#ffc93c"/><circle r="150" cy="-30" fill="#fff"/><g fill="#2b0c0e" font-family="Shrikhand,Georgia,serif" font-size="62" text-anchor="middle"><text y="-38">Dona</text><text y="24">Metade</text></g><g id="etiqueta"><path d="M-170 140h340v76h-340z" fill="#fff"/><g fill="#2b0c0e" font-family="Rubik,sans-serif" font-size="22" font-weight="600" text-anchor="middle"><text id="et1" y="171"></text><text id="et2" y="201"></text></g></g></g>
+    </svg>
+    <svg class="chamas" viewBox="0 0 1110 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#b3261e" d="M0 260V150c40 20 50-40 80-90 10 60 50 60 60 110 30-20 30-90 70-140 0 80 60 90 60 140 30-10 40-50 60-80 10 40 40 50 50 90 40-30 30-110 80-160-10 90 60 110 60 160 30-10 40-60 70-90 0 50 40 60 50 100 40-30 30-100 70-150 0 80 60 90 70 150 20-20 30-60 60-90 0 50 40 60 50 100 40-20 40-90 80-140-10 80 50 90 60 150 30-20 30-50 50-80 10 30 40 50 60 70v80z"/>
+      <path fill="#f0641e" d="M0 260v-60c40 0 50-40 70-70 10 40 50 50 60 80 30-20 40-70 60-100 10 60 60 70 70 110 30-20 30-40 50-60 10 30 40 40 60 60 30-20 30-80 70-120 0 60 50 80 60 120 30-10 40-40 60-70 10 40 40 50 60 70 30-20 30-70 60-110 10 60 50 70 70 110 20-10 30-40 60-60 0 30 40 40 50 60 40-20 40-60 70-100 0 50 50 70 60 100 30-10 40-30 60-50 10 20 40 30 70 50v40z"/>
+      <path fill="#ffc93c" d="M0 260v-20c50 0 50-30 80-50 10 30 50 30 70 50 30-10 30-40 50-70 10 40 60 40 80 70 60-10 50-20 70-40 20 20 50 20 70 40 30-10 30-50 60-80 10 40 50 50 70 80 40-10 40-20 60-40 20 20 50 20 70 40 20-10 30-40 50-70 10 40 60 40 80 70 50-10 50-20 70-40 20 20 50 20 70 40 20-10 40-30 60-60 10 30 50 40 70 60h60v20z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="entrega" id="entrega">
   <div>
-    <h2>Do forno a lenha até a sua porta</h2>
+    <h2>Do forno até a sua porta</h2>
     <dl>
-      <div><dt>Massa descansada por 24 horas</dt><dd>Fica leve, com borda alta. Assa em poucos minutos no forno a lenha.</dd></div>
-      <div><dt>Entrega em 40 a 60 minutos</dt><dd>Atendemos Centro, Jardim e Vila Nova, com taxa única de R$ 8.</dd></div>
+      <div><dt>Entrega com taxa única de R$&nbsp;8</dt><dd>Atendemos três bairros. Escolha o seu e veja o tempo.</dd></div>
       <div><dt>Retirada em 25 minutos</dt><dd>Sem taxa. Avisamos no WhatsApp quando a pizza sair do forno.</dd></div>
       <div><dt>Pagamento quando a pizza chega</dt><dd>Pix, cartão ou dinheiro. Avise se precisar de troco.</dd></div>
     </dl>
   </div>
+  <div>
+    <div class="filtros" id="bairros" role="group" aria-label="Seu bairro">
+      <button type="button" data-rota="M470 284H425V128H535" data-min="40" aria-pressed="true">Centro</button>
+      <button type="button" data-rota="M470 284H195V372" data-min="50" aria-pressed="false">Jardim</button>
+      <button type="button" data-rota="M470 284H425V128H70" data-min="60" aria-pressed="false">Vila Nova</button>
+    </div>
+    <figure>
+      <svg id="mapa" viewBox="0 0 640 420" role="img" aria-label="Mapa ilustrativo com o caminho da entrega até o bairro escolhido">
+        <path fill="#fff" d="M0 0h640v420H0z"/>
+        <g id="quadras" fill="#ffe7a3"><path d="M0 0h180v110H0z"/><path d="M210 0h200v110H210z"/><path d="M440 0h200v110H440z"/><path d="M0 146h180v120H0z"/><path d="M440 146h200v120H440z"/><path d="M0 302h180v118H0z"/><path d="M210 302h200v118H210z"/><path d="M440 302h200v118H440z"/></g>
+        <path fill="#7fb069" d="M210 146h200v120H210z"/><path d="M210 206h200M310 146v120" stroke="#d9e8c4" stroke-width="9"/><circle cx="310" cy="206" r="22" fill="#d9e8c4"/><circle cx="310" cy="206" r="12" fill="#55b8d8"/>
+        <g fill="#4f8a45"><circle cx="240" cy="172" r="15"/><circle cx="276" cy="178" r="10"/><circle cx="380" cy="172" r="15"/><circle cx="240" cy="240" r="15"/><circle cx="344" cy="236" r="10"/><circle cx="380" cy="240" r="15"/></g>
+        <path id="via" fill="none" stroke="#d1231b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>
+        <g font-family="Rubik,sans-serif" font-size="17" font-weight="500" fill="#2b0c0e"><text x="496" y="290">Rua do Forno</text></g>
+        <g id="casa"><g id="casinha"><path d="M-24 4L0-20 24 4z" fill="#d1231b"/><path d="M-17 2h34v24h-34z" fill="#fff" stroke="#2b0c0e" stroke-width="3"/><path d="M-5 10H5v16H-5z" fill="#2b0c0e"/></g></g>
+        <g id="moto"><path d="M26-5L92-26v52L26 5z" fill="#fff3b8" opacity=".8"/><rect x="-26" y="-4" width="54" height="8" rx="4" fill="#2b0c0e"/><rect x="-10" y="-9" width="28" height="18" rx="8" fill="#d1231b"/><path d="M14-14v28" stroke="#2b0c0e" stroke-width="4" stroke-linecap="round"/><circle r="9" fill="#fff" stroke="#2b0c0e" stroke-width="3"/><rect x="-30" y="-12" width="20" height="24" rx="3" fill="#ffc93c" stroke="#2b0c0e" stroke-width="3"/></g>
+        <path d="M470 274c-30-36-44-54-44-76a44 44 0 0 1 88 0c0 22-14 40-44 76z" fill="#d1231b"/><circle cx="470" cy="197" r="26" fill="#fff"/><path d="M467.500 177a20 20 0 0 0 0 40z" fill="#d1231b"/><path d="M472.500 177a20 20 0 0 1 0 40z" fill="#ffc93c"/>
+      </svg>
+      <figcaption><strong id="tempo">Centro: cerca de 40 minutos.</strong> Mapa ilustrativo. No site da sua loja, entra a localização real.</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="onde" id="horarios">
+<section class="fim" id="horarios">
   <div>
     <h2>Rua do Forno, 120, no Centro</h2>
     <p class="estado" id="estado">Terça a domingo, das 18h às 23h</p>
@@ -104,26 +152,11 @@
     </tbody></table>
     <address>Telefone e WhatsApp: (00) 00000-0000</address>
   </div>
-  <figure>
-    <svg viewBox="0 0 640 400" role="img" aria-label="Mapa ilustrativo: a pizzaria fica na Rua do Forno, ao lado da praça">
-      <path fill="#fff" d="M0 0h640v400H0z"/>
-      <g fill="#ffe7a3"><path d="M0 0h180v110H0zM210 0h200v110H210zM440 0h200v110H440zM0 146h180v120H0zM440 146h200v120H440zM0 302h180v98H0zM210 302h200v98H210zM440 302h200v98H440z"/></g>
-      <path fill="#7fb069" d="M210 146h200v120H210z"/>
-      <g fill="#4f8a45"><circle cx="240" cy="176" r="15"/><circle cx="380" cy="176" r="15"/><circle cx="240" cy="236" r="15"/><circle cx="380" cy="236" r="15"/></g>
-      <g font-family="Rubik,sans-serif" font-size="19" font-weight="500" fill="#2b0c0e"><text x="310" y="213" text-anchor="middle">Praça</text><text x="16" y="291">Rua do Forno</text><text x="16" y="135">Rua das Flores</text></g>
-      <path d="M470 284c-34-42-52-62-52-90a52 52 0 0 1 104 0c0 28-18 48-52 90z" fill="#d1231b"/>
-      <circle cx="470" cy="193" r="30" fill="#fff"/><path d="M467 170a23 23 0 0 0 0 46z" fill="#d1231b"/><path d="M473 170a23 23 0 0 1 0 46z" fill="#ffc93c"/>
-    </svg>
-    <figcaption>Mapa ilustrativo. No site da sua loja, entra a localização real.</figcaption>
-  </figure>
-</section>
-
-<section class="duvidas">
-  <h2>Antes de pedir</h2>
   <div>
-    <details open><summary>Como é calculado o preço da meia a meia?</summary><p>Somamos metade do preço de cada sabor. Uma grande de calabresa (R$ 58) com quatro queijos (R$ 68) sai por R$ 63.</p></details>
-    <details><summary>Posso misturar salgada e doce?</summary><p>Pode. Cada sabor fica na sua metade.</p></details>
-    <details><summary>E se eu tiver alergia?</summary><p>Escreva no campo de observações do pedido. As massas levam trigo, e todos os sabores são preparados na mesma cozinha.</p></details>
+    <h2>Antes de pedir</h2>
+    <details name="d" open><summary>Como é calculado o preço da meia a meia?</summary><p>Somamos metade do preço de cada sabor. Uma grande de calabresa (R$ 58) com quatro queijos (R$ 68) sai por R$ 63.</p></details>
+    <details name="d"><summary>Posso misturar salgada e doce?</summary><p>Pode. Cada sabor fica na sua metade.</p></details>
+    <details name="d"><summary>E se eu tiver alergia?</summary><p>Escreva no campo de observações do pedido. As massas levam trigo, e todos os sabores são preparados na mesma cozinha.</p></details>
   </div>
 </section>
 </main>
@@ -132,6 +165,13 @@
   <div><p class="logo">Dona Metade</p><p>Este site é uma demonstração. A pizzaria não existe, e nenhum pedido é enviado ou cobrado.</p></div>
   <p>Site feito por Pedro Silva Malheiros.<br><a href="https://pedrosilvamalheiros.github.io/Portfolio/">Conhecer o portfólio</a></p>
 </footer>
+
+<div class="barra" id="barra" inert>
+  <svg id="mini" class="pizza" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+  <p><span id="bnome"></span><b id="bpreco"></b></p>
+  <button class="btn red" type="button" id="bpoe" aria-label="Pôr no pedido">Pôr<span class="largo">&nbsp;no pedido</span></button>
+  <button class="btn" type="button" data-abre>Pedido <span class="n">0</span></button>
+</div>
 
 <dialog id="pedido" aria-labelledby="tp">
   <div class="linha"><h2 id="tp">Seu pedido</h2><button class="x" type="button" id="fecha" aria-label="Fechar pedido">×</button></div>
@@ -147,14 +187,18 @@
     <div class="fecha"><output class="total" id="total"></output><button class="btn red">Pedir pelo WhatsApp</button></div>
   </form>
   <div id="envio" hidden>
-    <p><strong>Esta é a mensagem que a loja receberia.</strong> Na demonstração, nada é enviado.</p>
-    <pre id="msg"></pre>
+    <p><strong>Simulação da conversa.</strong> Na demonstração, nada é enviado.</p>
+    <div class="conversa"><pre id="msg"></pre><p class="digita" id="digita" aria-hidden="true"><i></i><i></i><i></i></p><p class="volta" id="volta" role="status"></p></div>
     <button class="btn" type="button" id="copia">Copiar mensagem</button>
   </div>
 </dialog>
 
 <!-- Ingredientes desenhados uma vez e reaproveitados em todas as pizzas -->
-<svg width="0" height="0" hidden aria-hidden="true"><defs>
+<svg class="defs" aria-hidden="true"><defs>
+  <radialGradient id="g-borda" gradientUnits="userSpaceOnUse" r="190"><stop offset=".84" stop-color="#b96a25"/><stop offset=".91" stop-color="#f3bd72"/><stop offset=".96" stop-color="#e0974a"/><stop offset="1" stop-color="#a85a20"/></radialGradient>
+  <radialGradient id="g-queijo" gradientUnits="userSpaceOnUse" r="158"><stop offset="0" stop-color="#ffe291"/><stop offset=".75" stop-color="#ffd368"/><stop offset="1" stop-color="#f0a93c"/></radialGradient>
+  <radialGradient id="g-choco" gradientUnits="userSpaceOnUse" r="158"><stop offset="0" stop-color="#5d2a14"/><stop offset="1" stop-color="#3b170a"/></radialGradient>
+  <symbol id="i-copo" viewBox="0 0 40 40"><path d="M10 8h20l-3 28H13z" fill="#d1231b"/><path d="M9 8h22v5H9z" fill="#ffc93c"/><path d="M21 8l4-7" stroke="#2b0c0e" stroke-width="2.500" stroke-linecap="round"/></symbol>
   <g id="i-cal"><circle r="19" fill="#b3261e" stroke="#86150f" stroke-width="2.5"/><g fill="#ee9a83"><circle cx="-7" cy="-6" r="2.6"/><circle cx="6" cy="-9" r="2"/><circle cx="9" cy="4" r="2.8"/><circle cx="-3" cy="8" r="2.4"/><circle cx="-11" cy="4" r="1.7"/></g></g>
   <g id="i-ceb" fill="none" stroke-width="3" stroke-linecap="round"><path d="M-14 5A15 15 0 0 1 14 5" stroke="#8e2f6b"/><path d="M-8 6A9 9 0 0 1 8 6" stroke="#f6dcec"/></g>
   <g id="i-azt"><circle r="7" fill="none" stroke="#2c1a24" stroke-width="6"/></g>
