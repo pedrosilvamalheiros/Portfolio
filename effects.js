@@ -46,6 +46,12 @@ function splitName(title) {
   const text = title.textContent;
   const letters = [];
   title.setAttribute("aria-label", text);
+  // Em conexão lenta o nome já foi lido; animar de novo só faria o texto piscar.
+  if (performance.now() < 1500) {
+    title.classList.add("enter");
+    // Sem a classe, girar o celular ou redimensionar a janela não repete a entrada.
+    setTimeout(() => title.classList.remove("enter"), 2000);
+  }
   title.replaceChildren(...text.split(" ").flatMap((word, w) => {
     const box = document.createElement("span");
     box.className = "word";
