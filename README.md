@@ -13,6 +13,7 @@ index.html    conteúdo
 style.css     aparência
 script.js     interação da rede e controle das animações
 terminal.js   terminal simulado da seção de cibersegurança
+effects.js    efeitos da tela, ataque simulado e radar do scan
 assets/       fonte, ícone e imagens
 dona-metade/  site de demonstração de uma pizzaria fictícia
 ```
@@ -29,7 +30,7 @@ Depois, abra http://localhost:8000.
 
 ## Animações
 
-Quem pede menos movimento no sistema vê tudo parado. A cena da abertura tem botão de pausa e para sozinha fora da tela.
+Quem pede menos movimento no sistema vê tudo parado. A cena da abertura tem botão de pausa e para sozinha fora da tela. Os efeitos ligados à rolagem usam `animation-timeline`; navegadores sem esse recurso mostram a página pronta, sem o efeito.
 
 ## Cuidados de segurança
 

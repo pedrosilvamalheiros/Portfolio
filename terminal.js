@@ -20,6 +20,17 @@ const FILES = {
   "alvos.txt": ["# alvos fictícios deste terminal", ...HOSTS.map((h) => `${h.ip.padEnd(13)}${h.name}`), `${NETWORK} rede inteira`],
   "notas.md": ["# Antes de qualquer scan", "- Ter autorização por escrito do dono da rede.", "- Combinar o escopo: quais alvos, portas e horários.", "- Registrar o que foi feito e avisar sobre o que foi encontrado."],
 };
+const BANNER = [
+  "    .--------.      pedro@kali",
+  "   /  .----.  \\     ----------",
+  "  |  /      \\  |    Nome: Pedro Silva Malheiros",
+  "  | |  .--.  | |    Trabalho: Estagiário de TI",
+  "  | |  |  |  | |    Curso: Engenharia de Software, 5º período",
+  "  | |  '--'  | |    Redes: OPNsense, MikroTik, VPN",
+  "   \\ \\      / /     Código: Python, HTML, CSS, Git",
+  "    \\ '----' /      Estudando: CRTA e Cisco",
+  "     '------'       Objetivo: cibersegurança",
+];
 const COMMANDS = {
   help: "mostra esta lista",
   nmap: "faz um scan: nmap [-sV] [-A] [-p 22,80] <alvo>",
@@ -32,6 +43,8 @@ const COMMANDS = {
   uname: "mostra o sistema: uname -a",
   ip: "mostra os endereços: ip a",
   history: "mostra os comandos usados",
+  neofetch: "mostra quem usa esta máquina",
+  curl: "mostra os cabeçalhos: curl -I alvo.lab",
   sudo: "executa como root: sudo nmap -sS alvo.lab",
   clear: "limpa a tela",
 };
@@ -47,6 +60,8 @@ let job = 0; // muda a cada comando; um comando antigo para quando percebe a tro
 
 const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((done) => setTimeout(done, instant ? 0 : ms));
+// Avisa o radar ao lado sobre o que está acontecendo no scan.
+const tell = (name, detail) => term.dispatchEvent(new CustomEvent(name, { detail }));
 const known = (target) => HOSTS.find((h) => h.name === target || h.ip === target);
 
 // Tudo entra como texto puro (textContent), então nada digitado vira HTML.
@@ -154,10 +169,13 @@ async function nmap(args, root, alive) {
 
   const hosts = [...new Set(targets.flatMap((t) => (t === NETWORK ? HOSTS : [known(t)])))];
   const total = targets.includes(NETWORK) ? 256 : hosts.length;
+  tell("scan");
   await wait(o.ping ? 900 : 1400);
   for (const host of hosts) {
     if (!o.ping) await wait(o.version ? 1300 : 400);
     if (!alive()) return;
+    const inside = (p) => !o.ranges || o.ranges.some(([a, b]) => p >= a && p <= b);
+    tell("host", { name: host.name, scanned: !o.ping, ports: o.ping ? [] : Object.keys(host.ports).map(Number).filter(inside) });
     for (const line of report(host, o)) {
       print(line);
       await wait(35);
@@ -199,6 +217,13 @@ async function execute([name, ...args], root, alive) {
   if (name === "whoami") return print(root ? "root" : "pedro");
   if (name === "id") return print(root ? "uid=0(root) gid=0(root) groups=0(root)" : "uid=1000(pedro) gid=1000(pedro) groups=1000(pedro),27(sudo)");
   if (name === "echo") return print(args.join(" "));
+  if (name === "neofetch") return BANNER.forEach((l) => print(l));
+  if (name === "curl") {
+    const host = known((args.find((a) => !a.startsWith("-")) || "").replace(/^https?:\/\//, "").replace(/\/.*$/, ""));
+    if (!host) return print("curl: (6) Could not resolve host");
+    if (!host.ports[80]) return print(`curl: (7) Failed to connect to ${host.name} port 80: ${host.closed ? "Connection timed out" : "Connection refused"}`);
+    return print(args.includes("-I") ? "HTTP/1.1 200 OK\nServer: nginx/1.24.0 (Ubuntu)\nContent-Type: text/html; charset=utf-8\nContent-Security-Policy: default-src 'self'\nX-Content-Type-Options: nosniff" : "<!DOCTYPE html>\n<title>Laboratório de testes</title>");
+  }
   if (name === "pwd") return print("/home/pedro");
   if (name === "uname") return print(args[0] === "-a" ? "Linux kali 6.12.25-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.12.25-1kali1 x86_64 GNU/Linux" : "Linux");
   if (name === "ls") return print(Object.keys(FILES).join("  "));
@@ -228,6 +253,7 @@ async function run(text) {
 
 function finish() {
   term.classList.remove("busy");
+  tell("end");
   screen.scrollTop = screen.scrollHeight;
 }
 

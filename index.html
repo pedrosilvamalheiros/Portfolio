@@ -20,11 +20,12 @@
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 <script src="terminal.js" type="module"></script>
+<script src="effects.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="top wrap">
+<header class="top">
   <a class="brand" href="#conteudo">Pedro Malheiros</a>
   <nav aria-label="Seções">
     <a href="#desenvolvimento">Desenvolvimento</a>
@@ -49,6 +50,7 @@
 
     <div class="lab">
       <div class="map" role="group" aria-label="Rede ilustrativa. Escolha um item para ver o que faço com ele.">
+        <div class="stage">
         <!-- Cena desenhada em SVG: piso, cabos, pacotes em movimento e equipamentos. -->
         <svg viewBox="0 0 640 540" aria-hidden="true">
         <g class="floor"><path class="t" d="M320,147.8L640.1,332.6L320,517.4L-0.1,332.6z"/><path class="l" d="M-0.1,350.2L320,535L320,517.4L-0.1,332.6z"/><path class="r" d="M640.1,350.2L320,535L320,517.4L640.1,332.6z"/><path class="grid" d="M369.5,176.4L49.5,361.2M407.6,198.4L87.6,383.2M445.7,220.4L125.7,405.2M483.8,242.4L163.8,427.2M522,264.4L201.9,449.2M560.1,286.4L240,471.2M598.2,308.4L278.1,493.2M636.3,330.4L316.2,515.2M270.5,176.4L590.5,361.2M232.4,198.4L552.4,383.2M194.3,220.4L514.3,405.2M156.2,242.4L476.2,427.2M118,264.4L438.1,449.2M79.9,286.4L400,471.2M41.8,308.4L361.9,493.2M3.7,330.4L323.8,515.2"/></g>
@@ -70,6 +72,7 @@
         <circle class="ok" r="5" opacity="0"><animateMotion dur="2.8s" begin="4.6s" repeatCount="indefinite" path="M369.5,352.4L392.4,365.6L457.2,328.2L480,341.4"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.8s" begin="4.6s" repeatCount="indefinite"/></circle>
         <circle class="ok" r="5" opacity="0"><animateMotion dur="2.8s" begin="5.4s" repeatCount="indefinite" path="M346.7,365.6L373.3,381L339.1,400.8L361.9,414"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.8s" begin="5.4s" repeatCount="indefinite"/></circle>
         </g>
+          <g class="storm"></g><path class="barrier" d="M333.3 146.7L219.0 212.7L219.0 93.9L333.3 27.9z"/>
         <g class="obj" data-panel="p-internet"><g class="globe"><circle cx="110.4" cy="33.4" r="42"/><path d="M68.4 33.4h84M110.4 -8.6v84M74.4 12.4h72M74.4 54.4h72"/><ellipse cx="110.4" cy="33.4" rx="19" ry="42"/></g></g>
         <g class="obj" data-panel="p-vpn"><path class="t" d="M539.1,49.9L586.7,77.4L529.6,110.4L481.9,82.9z"/><path class="l" d="M481.9,87.3L529.6,114.8L529.6,110.4L481.9,82.9z"/><path class="r" d="M586.7,81.8L529.6,114.8L529.6,110.4L586.7,77.4z"/><g class="dark"><path class="t" d="M535.3,1.5L539.1,3.7L481.9,36.7L478.1,34.5z"/><path class="l" d="M478.1,80.7L481.9,82.9L481.9,36.7L478.1,34.5z"/><path class="r" d="M539.1,49.9L481.9,82.9L481.9,36.7L539.1,3.7z"/></g><path class="glass" d="M535.7,47.9L486.1,76.5L486.1,39.1L535.7,10.5z"/><g class="lock"><path d="M503.9 41.6v-6a7 7 0 0 1 14 0v6"/><rect x="500.9" y="41.6" width="20" height="15" rx="3"/></g></g>
         <g class="obj" data-panel="p-firewall"><circle class="hit" cx="291.4" cy="168.7" r="8" opacity="0"><animate attributeName="r" values="8;8;46;46" keyTimes="0;.02;.3;1" dur="3.4s" begin="6.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.02;.3;1" dur="3.4s" begin="6.4s" repeatCount="indefinite"/></circle><g class="wall"><path class="t" d="M320,79.6L377.2,112.6L320,145.6L262.8,112.6z"/><path class="l" d="M262.8,205L320,238L320,145.6L262.8,112.6z"/><path class="r" d="M377.2,205L320,238L320,145.6L377.2,112.6z"/></g><path class="brick" d="M262.8,186.5L320,219.5L377.2,186.5M262.8,168L320,201L377.2,168M262.8,149.6L320,182.6L377.2,149.6M262.8,131.1L320,164.1L377.2,131.1M272.4,210.5L272.4,192M367.6,210.5L367.6,192M291.4,221.5L291.4,203M348.6,221.5L348.6,203M310.5,232.5L310.5,214M329.5,232.5L329.5,214M281.9,197.5L281.9,179M358.1,197.5L358.1,179M300.9,208.5L300.9,190M339.1,208.5L339.1,190M272.4,173.5L272.4,155.1M367.6,173.5L367.6,155.1M291.4,184.5L291.4,166.1M348.6,184.5L348.6,166.1M310.5,195.5L310.5,177.1M329.5,195.5L329.5,177.1M281.9,160.6L281.9,142.1M358.1,160.6L358.1,142.1M300.9,171.6L300.9,153.1M339.1,171.6L339.1,153.1M272.4,136.6L272.4,118.1M367.6,136.6L367.6,118.1M291.4,147.6L291.4,129.1M348.6,147.6L348.6,129.1M310.5,158.6L310.5,140.1M329.5,158.6L329.5,140.1"/></g>
@@ -85,7 +88,12 @@
         <button type="button" class="node lan pc" data-panel="p-pcs">Micros</button>
         <button type="button" class="node lan sw" data-panel="p-rede">Rede local</button>
         <button type="button" class="node lan pr" data-panel="p-print">Periféricos</button>
-        <button type="button" class="pause" hidden>Pausar animação</button>
+        </div>
+        <div class="scene-controls" hidden>
+          <button type="button" class="attack">Simular ataque</button>
+          <button type="button" class="pause">Pausar animação</button>
+        </div>
+        <p class="sr" role="status"></p>
       </div>
 
       <div class="detail">
@@ -129,20 +137,20 @@
   <section id="desenvolvimento">
     <div class="wrap">
     <h2>Desenvolvimento</h2>
-    <p class="open">Gosto de ver o código virar página. Mude a cor e a tela abaixo e veja o que acontece dos dois lados.</p>
-    <div class="studio" role="img" aria-label="Animação: linhas de código HTML e CSS viram uma página pronta no navegador.">
+    <p class="open">Gosto de ver o código virar página. Edite os textos no código, mude a cor e a tela e veja a página responder.</p>
+    <div class="studio">
       <div class="editor">
         <p class="bar">index.html</p>
-        <pre><code><span class="ln l1"><i>&lt;h1&gt;</i>Olá, eu sou o Pedro<i>&lt;/h1&gt;</i></span>
-<span class="ln l2"><i>&lt;p&gt;</i>Redes, sites e segurança<i>&lt;/p&gt;</i></span>
-<span class="ln l3"><i>&lt;a&gt;</i>Fale comigo<i>&lt;/a&gt;</i></span>
+        <pre><code><span class="ln l1"><i>&lt;h1&gt;</i><span class="edit" data-for="b1" data-label="Título da página">Olá, eu sou o Pedro</span><i>&lt;/h1&gt;</i></span>
+<span class="ln l2"><i>&lt;p&gt;</i><span class="edit" data-for="b2" data-label="Texto da página">Redes, sites e segurança</span><i>&lt;/p&gt;</i></span>
+<span class="ln l3"><i>&lt;a&gt;</i><span class="edit" data-for="b3" data-label="Texto do botão">Fale comigo</span><i>&lt;/a&gt;</i></span>
 <span class="ln l4"><i>body</i> { background: <b class="color">gold</b> }</span>
 <span class="ln l5"><i>main</i> { max-width: <b class="size">100%</b> }</span></code></pre>
       </div>
       <div class="cord"></div>
       <div class="browser">
         <p class="bar"><span></span><span></span><span></span></p>
-        <div class="page"><strong class="b1">Olá, eu sou o Pedro</strong><span class="b2">Redes, sites e segurança</span><em class="b3">Fale comigo</em></div>
+        <div class="page"><div class="ink"></div><strong class="b1">Olá, eu sou o Pedro</strong><span class="b2">Redes, sites e segurança</span><em class="b3">Fale comigo</em></div>
       </div>
     </div>
     <div class="controls" hidden>
@@ -201,6 +209,7 @@
           <p class="open">É a área em que quero trabalhar. Digite um comando no terminal ou escolha um dos exemplos.</p>
         </div>
       </div>
+      <div class="ops">
       <div class="term">
         <p class="term-bar">pedro@kali: ~</p>
         <div class="screen" role="group" aria-label="Terminal simulado" tabindex="0">
@@ -208,11 +217,25 @@
           <form class="prompt" hidden><span class="ps1"><span class="frame">┌──(</span><b>pedro㉿kali</b><span class="frame">)-[</span><strong>~</strong><span class="frame">]</span>&#10;<span class="frame">└─</span><b>$</b> </span><input type="text" aria-label="Comando" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></form>
         </div>
       </div>
+      <div class="radar">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="ring" cx="150" cy="150" r="140"/><circle class="ring" cx="150" cy="150" r="95"/><circle class="ring" cx="150" cy="150" r="50"/>
+          <path class="ring" d="M10 150H290M150 10V290"/>
+          <path class="sweep" d="M150 150V10A140 140 0 0 1 271 80Z"/>
+          <circle class="self" cx="150" cy="150" r="6"/>
+          <g class="blip" data-host="firewall.lab"><circle class="pulse" cx="96" cy="86" r="9"/><circle cx="96" cy="86" r="9"/><text x="96" y="66">firewall.lab</text></g>
+          <g class="blip" data-host="alvo.lab"><circle class="pulse" cx="216" cy="112" r="9"/><circle cx="216" cy="112" r="9"/><text x="216" y="92">alvo.lab</text></g>
+          <g class="blip" data-host="arquivos.lab"><circle class="pulse" cx="178" cy="232" r="9"/><circle cx="178" cy="232" r="9"/><text x="178" y="262">arquivos.lab</text></g>
+        </svg>
+        <div class="found"><p>Os alvos aparecem aqui quando o scan os encontra.</p></div>
+      </div>
+      </div>
       <div class="examples" role="group" aria-label="Exemplos de comandos" hidden>
         <button type="button">nmap alvo.lab</button>
         <button type="button">nmap -A alvo.lab</button>
         <button type="button">nmap -sn 192.0.2.0/24</button>
         <button type="button">nmap firewall.lab</button>
+        <button type="button">neofetch</button>
         <button type="button">help</button>
       </div>
       <p class="sim">Simulação: nada sai do seu navegador e os alvos são fictícios. Na vida real, só faça scan em redes suas ou com autorização.</p>
@@ -286,10 +309,24 @@
   </section>
 
   <section id="contato" class="contact">
+    <svg class="link" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="socket">
+        <path class="c2" d="M700 90H2400"/>
+        <rect x="610" y="30" width="130" height="120" rx="14"/><rect class="hole" x="598" y="58" width="60" height="64" rx="4"/>
+        <circle class="lamp" cx="700" cy="62" r="8"/><circle class="lamp" cx="700" cy="118" r="8"/>
+      </g>
+      <g class="plug">
+        <path class="c1" d="M-1200 90H480"/>
+        <path class="boot" d="M455 74H500V106H455Z"/><rect class="head" x="500" y="58" width="112" height="64" rx="7"/>
+        <path class="pins" d="M590 68H612M590 76H612M590 84H612M590 92H612M590 100H612M590 108H612"/><path class="clip" d="M520 58 562 46H580"/>
+      </g>
+      <g class="spark"><path d="M604 40 596 14M632 24 636 0M580 138 568 164M622 156 626 180"/></g>
+      <path class="flow" pathLength="100" d="M-1200 90H2400"/>
+    </svg>
     <div class="wrap">
       <h2>Tem uma vaga ou um projeto? Fale comigo.</h2>
       <ul>
-        <li><a href="mailto:pedrosilvamalheiros@gmail.com">pedrosilvamalheiros@gmail.com</a></li>
+        <li><a href="mailto:pedrosilvamalheiros@gmail.com">pedrosilvamalheiros@gmail.com</a> <button type="button" class="copy" hidden>Copiar e-mail</button></li>
         <li><a href="https://wa.link/grw5d4" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         <li><a href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/pedrosilvamalheiros" target="_blank" rel="noopener noreferrer">GitHub</a></li>
