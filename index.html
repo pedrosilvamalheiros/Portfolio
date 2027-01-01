@@ -20,11 +20,13 @@
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 <script src="terminal.js" type="module"></script>
+<script src="world.js" type="module"></script>
+<script src="effects.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="top wrap">
+<header class="top">
   <a class="brand" href="#conteudo">Pedro Malheiros</a>
   <nav aria-label="Seções">
     <a href="#desenvolvimento">Desenvolvimento</a>
@@ -43,12 +45,13 @@
       <p>Faço estágio em TI na Prefeitura de Paraíba do Sul e, à noite, curso Engenharia de Software. Procuro estágio em cibersegurança.</p>
       <p class="actions">
         <a class="button" href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" rel="noopener noreferrer">Conversar no LinkedIn</a>
-        <a href="https://github.com/pedrosilvamalheiros" target="_blank" rel="noopener noreferrer">Ver meu GitHub</a>
+        <a class="button ghost" href="https://github.com/pedrosilvamalheiros" target="_blank" rel="noopener noreferrer">Ver meu GitHub</a>
       </p>
     </div>
 
     <div class="lab">
       <div class="map" role="group" aria-label="Rede ilustrativa. Escolha um item para ver o que faço com ele.">
+        <div class="stage">
         <!-- Cena desenhada em SVG: piso, cabos, pacotes em movimento e equipamentos. -->
         <svg viewBox="0 0 640 540" aria-hidden="true">
         <g class="floor"><path class="t" d="M320,147.8L640.1,332.6L320,517.4L-0.1,332.6z"/><path class="l" d="M-0.1,350.2L320,535L320,517.4L-0.1,332.6z"/><path class="r" d="M640.1,350.2L320,535L320,517.4L640.1,332.6z"/><path class="grid" d="M369.5,176.4L49.5,361.2M407.6,198.4L87.6,383.2M445.7,220.4L125.7,405.2M483.8,242.4L163.8,427.2M522,264.4L201.9,449.2M560.1,286.4L240,471.2M598.2,308.4L278.1,493.2M636.3,330.4L316.2,515.2M270.5,176.4L590.5,361.2M232.4,198.4L552.4,383.2M194.3,220.4L514.3,405.2M156.2,242.4L476.2,427.2M118,264.4L438.1,449.2M79.9,286.4L400,471.2M41.8,308.4L361.9,493.2M3.7,330.4L323.8,515.2"/></g>
@@ -70,6 +73,7 @@
         <circle class="ok" r="5" opacity="0"><animateMotion dur="2.8s" begin="4.6s" repeatCount="indefinite" path="M369.5,352.4L392.4,365.6L457.2,328.2L480,341.4"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.8s" begin="4.6s" repeatCount="indefinite"/></circle>
         <circle class="ok" r="5" opacity="0"><animateMotion dur="2.8s" begin="5.4s" repeatCount="indefinite" path="M346.7,365.6L373.3,381L339.1,400.8L361.9,414"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.8s" begin="5.4s" repeatCount="indefinite"/></circle>
         </g>
+          <g class="storm"></g><path class="barrier" d="M333.3 146.7L219.0 212.7L219.0 93.9L333.3 27.9z"/>
         <g class="obj" data-panel="p-internet"><g class="globe"><circle cx="110.4" cy="33.4" r="42"/><path d="M68.4 33.4h84M110.4 -8.6v84M74.4 12.4h72M74.4 54.4h72"/><ellipse cx="110.4" cy="33.4" rx="19" ry="42"/></g></g>
         <g class="obj" data-panel="p-vpn"><path class="t" d="M539.1,49.9L586.7,77.4L529.6,110.4L481.9,82.9z"/><path class="l" d="M481.9,87.3L529.6,114.8L529.6,110.4L481.9,82.9z"/><path class="r" d="M586.7,81.8L529.6,114.8L529.6,110.4L586.7,77.4z"/><g class="dark"><path class="t" d="M535.3,1.5L539.1,3.7L481.9,36.7L478.1,34.5z"/><path class="l" d="M478.1,80.7L481.9,82.9L481.9,36.7L478.1,34.5z"/><path class="r" d="M539.1,49.9L481.9,82.9L481.9,36.7L539.1,3.7z"/></g><path class="glass" d="M535.7,47.9L486.1,76.5L486.1,39.1L535.7,10.5z"/><g class="lock"><path d="M503.9 41.6v-6a7 7 0 0 1 14 0v6"/><rect x="500.9" y="41.6" width="20" height="15" rx="3"/></g></g>
         <g class="obj" data-panel="p-firewall"><circle class="hit" cx="291.4" cy="168.7" r="8" opacity="0"><animate attributeName="r" values="8;8;46;46" keyTimes="0;.02;.3;1" dur="3.4s" begin="6.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.02;.3;1" dur="3.4s" begin="6.4s" repeatCount="indefinite"/></circle><g class="wall"><path class="t" d="M320,79.6L377.2,112.6L320,145.6L262.8,112.6z"/><path class="l" d="M262.8,205L320,238L320,145.6L262.8,112.6z"/><path class="r" d="M377.2,205L320,238L320,145.6L377.2,112.6z"/></g><path class="brick" d="M262.8,186.5L320,219.5L377.2,186.5M262.8,168L320,201L377.2,168M262.8,149.6L320,182.6L377.2,149.6M262.8,131.1L320,164.1L377.2,131.1M272.4,210.5L272.4,192M367.6,210.5L367.6,192M291.4,221.5L291.4,203M348.6,221.5L348.6,203M310.5,232.5L310.5,214M329.5,232.5L329.5,214M281.9,197.5L281.9,179M358.1,197.5L358.1,179M300.9,208.5L300.9,190M339.1,208.5L339.1,190M272.4,173.5L272.4,155.1M367.6,173.5L367.6,155.1M291.4,184.5L291.4,166.1M348.6,184.5L348.6,166.1M310.5,195.5L310.5,177.1M329.5,195.5L329.5,177.1M281.9,160.6L281.9,142.1M358.1,160.6L358.1,142.1M300.9,171.6L300.9,153.1M339.1,171.6L339.1,153.1M272.4,136.6L272.4,118.1M367.6,136.6L367.6,118.1M291.4,147.6L291.4,129.1M348.6,147.6L348.6,129.1M310.5,158.6L310.5,140.1M329.5,158.6L329.5,140.1"/></g>
@@ -85,7 +89,12 @@
         <button type="button" class="node lan pc" data-panel="p-pcs">Micros</button>
         <button type="button" class="node lan sw" data-panel="p-rede">Rede local</button>
         <button type="button" class="node lan pr" data-panel="p-print">Periféricos</button>
-        <button type="button" class="pause" hidden>Pausar animação</button>
+        </div>
+        <div class="scene-controls" hidden>
+          <button type="button" class="attack">Simular ataque</button>
+          <button type="button" class="pause">Pausar animação</button>
+        </div>
+        <p class="sr" role="status"></p>
       </div>
 
       <div class="detail">
@@ -129,20 +138,20 @@
   <section id="desenvolvimento">
     <div class="wrap">
     <h2>Desenvolvimento</h2>
-    <p class="open">Gosto de ver o código virar página. Mude a cor e a tela abaixo e veja o que acontece dos dois lados.</p>
-    <div class="studio" role="img" aria-label="Animação: linhas de código HTML e CSS viram uma página pronta no navegador.">
+    <p class="open">Gosto de ver o código virar página. Edite os textos no código, mude a cor e a tela e veja a página responder.</p>
+    <div class="studio">
       <div class="editor">
         <p class="bar">index.html</p>
-        <pre><code><span class="ln l1"><i>&lt;h1&gt;</i>Olá, eu sou o Pedro<i>&lt;/h1&gt;</i></span>
-<span class="ln l2"><i>&lt;p&gt;</i>Redes, sites e segurança<i>&lt;/p&gt;</i></span>
-<span class="ln l3"><i>&lt;a&gt;</i>Fale comigo<i>&lt;/a&gt;</i></span>
+        <pre><code><span class="ln l1"><i>&lt;h1&gt;</i><span class="edit" data-for="b1" data-label="Título da página">Olá, eu sou o Pedro</span><i>&lt;/h1&gt;</i></span>
+<span class="ln l2"><i>&lt;p&gt;</i><span class="edit" data-for="b2" data-label="Texto da página">Redes, sites e segurança</span><i>&lt;/p&gt;</i></span>
+<span class="ln l3"><i>&lt;a&gt;</i><span class="edit" data-for="b3" data-label="Texto do botão">Fale comigo</span><i>&lt;/a&gt;</i></span>
 <span class="ln l4"><i>body</i> { background: <b class="color">gold</b> }</span>
 <span class="ln l5"><i>main</i> { max-width: <b class="size">100%</b> }</span></code></pre>
       </div>
       <div class="cord"></div>
       <div class="browser">
         <p class="bar"><span></span><span></span><span></span></p>
-        <div class="page"><strong class="b1">Olá, eu sou o Pedro</strong><span class="b2">Redes, sites e segurança</span><em class="b3">Fale comigo</em></div>
+        <div class="page"><div class="ink"></div><strong class="b1">Olá, eu sou o Pedro</strong><span class="b2">Redes, sites e segurança</span><em class="b3">Fale comigo</em></div>
       </div>
     </div>
     <div class="controls" hidden>
@@ -198,9 +207,10 @@
         </svg>
         <div>
           <h2>Cibersegurança</h2>
-          <p class="open">É a área em que quero trabalhar. Digite um comando no terminal ou escolha um dos exemplos.</p>
+          <p class="open">É a área em que quero trabalhar. Busque serviços expostos no mapa ou digite um comando no terminal.</p>
         </div>
       </div>
+      <div class="ops">
       <div class="term">
         <p class="term-bar">pedro@kali: ~</p>
         <div class="screen" role="group" aria-label="Terminal simulado" tabindex="0">
@@ -208,14 +218,28 @@
           <form class="prompt" hidden><span class="ps1"><span class="frame">┌──(</span><b>pedro㉿kali</b><span class="frame">)-[</span><strong>~</strong><span class="frame">]</span>&#10;<span class="frame">└─</span><b>$</b> </span><input type="text" aria-label="Comando" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></form>
         </div>
       </div>
+      <div class="intel">
+        <div class="world">
+          <svg viewBox="0 0 360 165.5" aria-hidden="true">
+            <path class="land" d="M68.06 1.13h.01M77.06 1.13h6.76M88.31 1.13h15.76M108.56 1.13h49.51M194.06 1.13h4.51M281.81 1.13h2.26M84.94 3.07h.01M93.94 3.07h6.76M111.94 3.07h47.26M195.19 3.07h2.26M201.94 3.07h.01M59.06 5.02h2.26M70.31 5.02h.01M81.56 5.02h18.01M110.81 5.02h47.26M245.81 5.02h2.26M281.81 5.02h9.01M64.69 6.97h2.26M71.44 6.97h2.26M78.19 6.97h2.26M87.19 6.97h2.26M96.19 6.97h2.26M120.94 6.97h38.26M240.19 6.97h2.26M273.94 6.97h18.01M318.94 6.97h4.51M68.06 8.92h.01M90.56 8.92h9.01M124.31 8.92h33.76M236.81 8.92h2.26M268.31 8.92h22.51M329.06 8.92h.01M57.94 10.87h4.51M84.94 10.87h2.26M93.94 10.87h.01M125.44 10.87h33.76M235.69 10.87h.01M262.69 10.87h29.26M321.19 10.87h.01M56.81 12.82h6.76M68.06 12.82h4.51M81.56 12.82h.01M86.06 12.82h.01M90.56 12.82h6.76M126.56 12.82h29.26M234.56 12.82h.01M250.31 12.82h4.51M261.56 12.82h45.01M322.31 12.82h.01M55.69 14.76h2.26M62.44 14.76h11.26M80.44 14.76h4.51M91.69 14.76h13.51M125.44 14.76h31.51M233.44 14.76h.01M249.19 14.76h2.26M258.19 14.76h49.51M312.19 14.76h.01M321.19 14.76h9.01M20.81 16.71h6.76M63.56 16.71h11.26M83.81 16.71h2.26M92.81 16.71h15.76M126.56 16.71h27.01M205.31 16.71h4.51M236.81 16.71h.01M248.06 16.71h90.01M17.44 18.66h22.51M48.94 18.66h4.51M57.94 18.66h.01M64.69 18.66h13.51M82.69 18.66h4.51M96.19 18.66h.01M105.19 18.66h6.76M127.69 18.66h27.01M199.69 18.66h11.26M240.19 18.66h2.26M249.19 18.66h90.01M343.69 18.66h.01M350.44 18.66h6.76M.56 20.61h.01M14.06 20.61h51.76M72.56 20.61h2.26M86.06 20.61h4.51M95.06 20.61h2.26M106.31 20.61h4.51M128.81 20.61h22.51M196.31 20.61h20.26M232.31 20.61h.01M236.81 20.61h9.01M250.31 20.61h108.01M1.69 22.56h2.26M17.44 22.56h81.01M102.94 22.56h.01M107.44 22.56h6.76M127.69 22.56h18.01M195.19 22.56h24.76M224.44 22.56h.01M228.94 22.56h22.51M255.94 22.56h103.51M.56 24.51h9.01M14.06 24.51h.01M18.56 24.51h74.26M106.31 24.51h4.51M115.31 24.51h2.26M126.56 24.51h15.76M158.06 24.51h.01M164.81 24.51h.01M194.06 24.51h18.01M218.81 24.51h.01M223.31 24.51h135.01M6.19 26.46h.01M15.19 26.46h81.01M102.94 26.46h9.01M129.94 26.46h9.01M156.94 26.46h9.01M192.94 26.46h6.76M206.44 26.46h6.76M217.69 26.46h.01M222.19 26.46h137.26M20.81 28.4h67.51M95.06 28.4h.01M99.56 28.4h.01M108.56 28.4h4.51M128.81 28.4h9.01M160.31 28.4h.01M189.56 28.4h9.01M203.06 28.4h155.26M15.19 30.35h72.01M96.19 30.35h.01M111.94 30.35h.01M132.19 30.35h4.51M186.19 30.35h11.26M201.94 30.35h155.26M16.31 32.3h69.76M104.06 32.3h2.26M133.31 32.3h2.26M187.31 32.3h9.01M203.06 32.3h132.76M340.31 32.3h.01M344.81 32.3h6.76M19.69 34.25h11.26M39.94 34.25h45.01M102.94 34.25h6.76M186.19 34.25h11.26M210.94 34.25h121.51M341.44 34.25h2.26M20.81 36.2h4.51M43.31 36.2h42.76M101.81 36.2h9.01M115.31 36.2h.01M187.31 36.2h.01M191.81 36.2h4.51M205.31 36.2h114.76M340.31 36.2h.01M21.94 38.15h.01M26.44 38.15h.01M46.69 38.15h40.51M105.19 38.15h11.26M174.94 38.15h2.26M192.94 38.15h2.26M201.94 38.15h117.01M336.94 38.15h4.51M18.56 40.1h2.26M50.06 40.1h42.76M104.06 40.1h13.51M176.06 40.1h.01M189.56 40.1h4.51M203.06 40.1h112.51M335.81 40.1h4.51M15.19 42.04h.01M51.19 42.04h45.01M100.69 42.04h20.26M172.69 42.04h.01M177.19 42.04h.01M197.44 42.04h.01M201.94 42.04h114.76M336.94 42.04h2.26M47.81 43.99h.01M52.31 43.99h45.01M101.81 43.99h20.26M171.56 43.99h6.76M185.06 43.99h137.26M338.06 43.99h.01M53.44 45.94h45.01M102.94 45.94h20.26M177.19 45.94h2.26M183.94 45.94h135.01M336.94 45.94h.01M52.31 47.89h.01M56.81 47.89h56.26M117.56 47.89h.01M182.81 47.89h139.51M55.69 49.84h54.01M114.19 49.84h.01M123.19 49.84h2.26M177.19 49.84h141.76M56.81 51.79h56.26M126.56 51.79h.01M178.31 51.79h38.26M221.06 51.79h96.76M322.31 51.79h.01M57.94 53.73h60.76M179.44 53.73h11.26M195.19 53.73h13.51M213.19 53.73h.01M217.69 53.73h9.01M233.44 53.73h83.26M56.81 55.68h54.01M115.31 55.68h.01M180.56 55.68h6.76M191.81 55.68h.01M196.31 55.68h11.26M221.06 55.68h4.51M232.31 55.68h81.01M322.31 55.68h.01M55.69 57.63h51.76M172.69 57.63h9.01M192.94 57.63h.01M199.69 57.63h6.76M222.19 57.63h4.51M233.44 57.63h76.51M321.19 57.63h2.26M56.81 59.58h49.51M171.56 59.58h9.01M189.56 59.58h.01M196.31 59.58h.01M200.81 59.58h2.26M209.81 59.58h18.01M234.56 59.58h74.26M320.06 59.58h.01M57.94 61.53h47.26M172.69 61.53h6.76M201.94 61.53h.01M208.69 61.53h20.26M235.69 61.53h60.76M305.44 61.53h.01M321.19 61.53h.01M59.06 63.48h45.01M171.56 63.48h6.76M194.06 63.48h.01M203.06 63.48h.01M207.56 63.48h20.26M234.56 63.48h63.01M302.06 63.48h.01M306.56 63.48h2.26M320.06 63.48h.01M60.19 65.43h42.76M179.44 65.43h11.26M217.69 65.43h81.01M307.69 65.43h.01M316.69 65.43h2.26M63.56 67.37h38.26M173.81 67.37h15.76M216.56 67.37h83.26M311.06 67.37h.01M315.56 67.37h.01M64.69 69.32h33.76M172.69 69.32h22.51M201.94 69.32h.01M215.44 69.32h85.51M68.06 71.27h29.26M171.56 71.27h128.26M69.19 73.22h13.51M98.44 73.22h.01M170.44 73.22h56.26M231.19 73.22h69.76M68.06 75.17h13.51M99.56 75.17h.01M167.06 75.17h45.01M216.56 75.17h11.26M234.56 75.17h.01M239.06 75.17h60.76M73.69 77.12h6.76M165.94 77.12h47.26M217.69 77.12h13.51M235.69 77.12h.01M246.94 77.12h51.76M70.31 79.07h.01M74.81 79.07h6.76M164.81 79.07h49.51M218.81 79.07h18.01M250.31 79.07h45.01M21.94 81.01h.01M75.94 81.01h4.51M91.69 81.01h.01M102.94 81.01h.01M163.69 81.01h51.76M219.94 81.01h18.01M251.44 81.01h13.51M273.94 81.01h13.51M77.06 82.96h4.51M90.56 82.96h.01M108.56 82.96h.01M164.81 82.96h51.76M221.06 82.96h15.76M254.81 82.96h9.01M275.06 82.96h9.01M290.81 82.96h.01M80.44 84.91h11.26M165.94 84.91h51.76M222.19 84.91h11.26M253.69 84.91h9.01M276.19 84.91h9.01M300.94 84.91h.01M83.81 86.86h.01M88.31 86.86h6.76M164.81 86.86h54.01M223.31 86.86h6.76M254.81 86.86h4.51M279.56 86.86h6.76M91.69 88.81h4.51M163.69 88.81h56.26M224.44 88.81h2.26M255.94 88.81h2.26M278.44 88.81h9.01M300.94 88.81h2.26M95.06 90.76h.01M108.56 90.76h.01M164.81 90.76h56.26M257.06 90.76h2.26M279.56 90.76h.01M284.06 90.76h4.51M96.19 92.7h.01M105.19 92.7h11.26M165.94 92.7h63.01M258.19 92.7h.01M285.19 92.7h.01M298.69 92.7h.01M303.19 92.7h.01M101.81 94.65h18.01M167.06 94.65h63.01M279.56 94.65h.01M304.31 94.65h.01M102.94 96.6h18.01M170.44 96.6h11.26M186.19 96.6h42.76M260.44 96.6h.01M280.69 96.6h.01M296.44 96.6h.01M305.44 96.6h.01M104.06 98.55h22.51M189.56 98.55h36.01M277.31 98.55h.01M281.81 98.55h.01M295.31 98.55h2.26M102.94 100.5h24.76M190.69 100.5h33.76M278.44 100.5h.01M282.94 100.5h.01M291.94 100.5h4.51M101.81 102.45h27.01M189.56 102.45h31.51M279.56 102.45h2.26M290.81 102.45h6.76M100.69 104.4h33.76M190.69 104.4h29.26M282.94 104.4h.01M291.94 104.4h4.51M300.94 104.4h.01M312.19 104.4h.01M99.56 106.34h40.51M191.81 106.34h27.01M284.06 106.34h.01M295.31 106.34h.01M299.81 106.34h2.26M306.56 106.34h.01M313.31 106.34h9.01M100.69 108.29h42.76M192.94 108.29h24.76M285.19 108.29h.01M314.44 108.29h.01M318.94 108.29h6.76M330.19 108.29h.01M334.69 108.29h.01M101.81 110.24h42.76M194.06 110.24h24.76M288.56 110.24h2.26M320.06 110.24h6.76M102.94 112.19h40.51M195.19 112.19h22.51M327.94 112.19h.01M341.44 112.19h.01M104.06 114.14h38.26M194.06 114.14h24.76M322.31 114.14h.01M105.19 116.09h36.01M192.94 116.09h27.01M228.94 116.09h.01M312.19 116.09h2.26M323.44 116.09h.01M106.31 118.03h33.76M194.06 118.03h24.76M227.81 118.03h2.26M306.56 118.03h9.01M322.31 118.03h2.26M347.06 118.03h.01M109.69 119.98h29.26M192.94 119.98h24.76M224.44 119.98h4.51M303.19 119.98h22.51M110.81 121.93h29.26M194.06 121.93h20.26M225.56 121.93h2.26M302.06 121.93h22.51M111.94 123.88h27.01M195.19 123.88h18.01M224.44 123.88h2.26M296.44 123.88h31.51M110.81 125.83h27.01M196.31 125.83h18.01M225.56 125.83h2.26M295.31 125.83h33.76M109.69 127.78h22.51M195.19 127.78h18.01M224.44 127.78h2.26M294.19 127.78h36.01M110.81 129.73h20.26M196.31 129.73h15.76M295.31 129.73h36.01M109.69 131.67h20.26M197.44 131.67h13.51M296.44 131.67h36.01M110.81 133.62h18.01M198.56 133.62h11.26M295.31 133.62h36.01M109.69 135.57h18.01M199.69 135.57h9.01M296.44 135.57h11.26M312.19 135.57h20.26M108.56 137.52h18.01M198.56 137.52h6.76M297.56 137.52h4.51M315.56 137.52h.01M320.06 137.52h11.26M109.69 139.47h11.26M318.94 139.47h11.26M108.56 141.42h13.51M320.06 141.42h9.01M107.44 143.37h13.51M323.44 143.37h2.26M354.94 143.37h2.26M106.31 145.31h11.26M356.06 145.31h.01M107.44 147.26h6.76M325.69 147.26h2.26M352.69 147.26h.01M108.56 149.21h4.51M326.81 149.21h.01M351.56 149.21h.01M107.44 151.16h4.51M348.19 151.16h2.26M106.31 153.11h4.51M105.19 155.06h6.76M106.31 157h4.51M105.19 158.95h4.51M106.31 160.9h4.51M107.44 162.85h4.51M110.81 164.8h.01"/>
+            <g class="arcs"></g>
+            <circle class="home" cx="136.7" cy="125.3" r="2.6"/>
+          </svg>
+          <div class="pins" role="group" aria-label="Endereços simulados no mapa"></div>
+          <span class="tag" aria-hidden="true" hidden></span>
+        </div>
+        <div class="found"><p>Cada ponto é um endereço fictício. Toque em um deles para ver as portas abertas.</p></div>
+      </div>
+      </div>
       <div class="examples" role="group" aria-label="Exemplos de comandos" hidden>
-        <button type="button">nmap alvo.lab</button>
+        <button type="button">shodan search nginx</button>
+        <button type="button">shodan search port:22</button>
         <button type="button">nmap -A alvo.lab</button>
-        <button type="button">nmap -sn 192.0.2.0/24</button>
         <button type="button">nmap firewall.lab</button>
+        <button type="button">neofetch</button>
         <button type="button">help</button>
       </div>
-      <p class="sim">Simulação: nada sai do seu navegador e os alvos são fictícios. Na vida real, só faça scan em redes suas ou com autorização.</p>
+      <p class="sim">Simulação: nada sai do seu navegador. Os endereços são reservados para documentação, não pertencem a ninguém, e as cidades só ilustram. Na vida real, só faça scan em redes suas ou com autorização.</p>
       <div class="pillars">
         <div><h3>Defender</h3><p>Configuro firewalls OPNsense, roteadores MikroTik e VPN no estágio.</p></div>
         <div><h3>Investigar</h3><p>Já analisei logs no Wazuh. Concluí o Blue Team Fundamentals e o Google Cybersecurity.</p></div>
@@ -265,7 +289,7 @@
     <h2>Estudos</h2>
     <div class="degree">
       <h3>Engenharia de Software</h3>
-      <p>Universidade Severino Sombra (USS). Estou no 5º período, no turno da noite, com conclusão prevista para 2028.</p>
+      <p>Universidade de Vassouras (antiga USS). Estou no 5º período, no turno da noite, com conclusão prevista para 2028.</p>
     </div>
     <h3>Cursos</h3>
     <ul class="rack">
@@ -286,10 +310,24 @@
   </section>
 
   <section id="contato" class="contact">
+    <svg class="link" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="socket">
+        <path class="c2" d="M700 90H2400"/>
+        <rect x="610" y="30" width="130" height="120" rx="14"/><rect class="hole" x="598" y="58" width="60" height="64" rx="4"/>
+        <circle class="lamp" cx="700" cy="62" r="8"/><circle class="lamp" cx="700" cy="118" r="8"/>
+      </g>
+      <g class="plug">
+        <path class="c1" d="M-1200 90H480"/>
+        <path class="boot" d="M455 74H500V106H455Z"/><rect class="head" x="500" y="58" width="112" height="64" rx="7"/>
+        <path class="pins" d="M590 68H612M590 76H612M590 84H612M590 92H612M590 100H612M590 108H612"/><path class="clip" d="M520 58 562 46H580"/>
+      </g>
+      <g class="spark"><path d="M604 40 596 14M632 24 636 0M580 138 568 164M622 156 626 180"/></g>
+      <path class="flow" pathLength="100" d="M-1200 90H2400"/>
+    </svg>
     <div class="wrap">
       <h2>Tem uma vaga ou um projeto? Fale comigo.</h2>
       <ul>
-        <li><a href="mailto:pedrosilvamalheiros@gmail.com">pedrosilvamalheiros@gmail.com</a></li>
+        <li><a href="mailto:pedrosilvamalheiros@gmail.com">pedrosilvamalheiros@gmail.com</a> <button type="button" class="copy" hidden>Copiar e-mail</button></li>
         <li><a href="https://wa.link/grw5d4" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         <li><a href="https://www.linkedin.com/in/pedro-malheiros-8b37a6380/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/pedrosilvamalheiros" target="_blank" rel="noopener noreferrer">GitHub</a></li>
