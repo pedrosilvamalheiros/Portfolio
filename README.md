@@ -42,7 +42,7 @@ Quem pede menos movimento no sistema vê tudo parado. A cena da abertura tem bot
 
 ## Dona Metade
 
-Demonstração em https://pedrosilvamalheiros.github.io/Portfolio/dona-metade/. Nomes, preços e contatos são fictícios, e nenhum pedido é enviado. O pedido fica só na aba aberta do navegador (`sessionStorage`). Para adaptar a um cliente real, troque os textos do `index.html`, preencha `ZAP` no `script.js` e retire o `noindex`.
+Demonstração em https://pedrosilvamalheiros.github.io/Portfolio/dona-metade/. Nomes, preços e contatos são fictícios, e nenhum pedido é enviado. As animações são feitas em SVG, CSS e Web Animations, sem bibliotecas, e ficam paradas para quem pede menos movimento no sistema. O pedido fica só na aba aberta do navegador (`sessionStorage`). Para adaptar a um cliente real, troque os textos do `index.html`, preencha `ZAP` no `script.js` e retire o `noindex`.
 
 ## Créditos
 
